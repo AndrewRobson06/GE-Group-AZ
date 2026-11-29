@@ -1,5 +1,5 @@
 #pragma once
-#include <SFML/Graphics/.hpp>
+#include <SFML/Graphics.hpp>
 
 struct Parameters {
 
@@ -11,10 +11,9 @@ struct Parameters {
 	static constexpr int game_height = grid_rows * tile_size;
 
 	//main menu sprite sheet, background and button background
-	static inline const sf::IntRect menu_bg_rect{ 0,0,64,64 };
+	static inline const sf::IntRect menu_bg_rect{ 0,0, 64,64 };
 
 	//player sprite sheet currently just a singular sprite as the player has no animation yet
-	static inline const st::IntRect player_rect{ 0,0,64,64 };
+	static inline const sf::IntRect player_rect{ 0,0, 64,64 };
 
-		
-}
+};

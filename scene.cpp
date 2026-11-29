@@ -12,17 +12,17 @@ void MenuScene::load()
 	//repeat the water tile sprite over the whole screen
 	for (int y = 0; y < Parameters::grid_rows; ++y) 
 	{
-		for (int x = 0; x < Parameters::grid_cols: ++x)
+		for (int x = 0; x < Parameters::grid_cols; ++x)
 		{
 			sf::Sprite tile;
 			tile.setTexture(menu_sheet);
 			tile.setTextureRect(Parameters::menu_bg_rect);
-			tile.setPosition(static_cast<float>(x * Parameters::tile_size, static_cast<float>(y * Parameters::tile_size);
+			tile.setPosition(static_cast<float>(x * Parameters::tile_size), static_cast<float>(y * Parameters::tile_size));
 			_bg_tiles.push_back(tile);
 		}
 	}
 
-	if (!_font.loadFromFile("resources/fonts/RobotoMono-Regular.tff"))
+	if (!_font.loadFromFile("resources/fonts/RobotoMono-Regular.ttf"))
 	{
 		std::cerr << "Unable to load font. \n";
 	}
@@ -38,7 +38,7 @@ void MenuScene::load()
 	_start.setPosition(280.f, 170.f);
 }
 
-void MenuScene::render(sf::RenderWindow& window) 
+void MenuScene::update(float dt) 
 {
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
 	{
@@ -47,7 +47,7 @@ void MenuScene::render(sf::RenderWindow& window)
 	}
 }
 
-void MenuScene::redner(sf::RednerWindow& window) 
+void MenuScene::render(sf::RenderWindow& window) 
 {
 	for (const auto& tile : _bg_tiles)
 	{
@@ -86,10 +86,10 @@ void LakeScene::load()
 			sf::IntRect rect(sheet_col * Parameters::tile_size, y * Parameters::tile_size, Parameters::tile_size, Parameters::tile_size);
 
 			sf::Sprite tile;
-			tile.setTextre(lake_sheet);
+			tile.setTexture(lake_sheet);
 			tile.setTextureRect(rect);
 			tile.setPosition(static_cast<float>(x * Parameters::tile_size), static_cast<float>(y * Parameters::tile_size));
-			_bg_tile.push_back(tile);
+			_bg_tiles.push_back(tile);
 
 		}
 	}

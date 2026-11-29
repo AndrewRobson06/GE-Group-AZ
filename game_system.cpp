@@ -31,17 +31,17 @@ void GameSystem::start(unsigned int width, unsigned int height, const std::strin
 
 	if (!_menu_sheet.loadFromFile("resources/img/mainMenu_sheet.png"))
 	{
-		std::cerr << "Unable to load mainMenu_sheet.png.\n"
+		std::cerr << "Unable to load mainMenu_sheet.png.\n";
 	}
 
 	if (!_lake_sheet.loadFromFile("resources/img/lake_sheet.png"))
 	{
-		std::cerr << "Unable to load lake_sheet.png.\n"
+		std::cerr << "Unable to load lake_sheet.png.\n";
 	}
 
 	if (!_player_sheet.loadFromFile("resources/img/player_sheet.png"))
 	{
-		std::cerr << "Unable to load mainMenu_sheet.png.\n"
+		std::cerr << "Unable to load mainMenu_sheet.png.\n";
 	}
 
 	set_active_scene(inital_scene);

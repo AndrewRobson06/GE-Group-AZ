@@ -7,10 +7,10 @@ public:
 	virtual void update(float dt) {}
 	virtual void render(sf::RenderWindow& window);
 
-	void set_position(const sf::Vector2& pos);
-	const sf::Vector2& get_postion() const;
+	void set_position(const sf::Vector2f& pos);
+	const sf::Vector2f& get_postion() const;
 
 protected:
 	sf::Sprite _sprite;
-	sf::Vector2 _postion;
+	sf::Vector2f _position;
 };

@@ -1,12 +1,12 @@
 #include "entity.hpp"
 
-void Entity::set_position(const sf::Vector2& pos) 
+void Entity::set_position(const sf::Vector2f& pos) 
 {
 	_position = pos;
 	_sprite.setPosition(_position);
 }
 
-const sf::Vector2& Entity::get_postion() const
+const sf::Vector2f& Entity::get_postion() const
 {
 	return _position;
 }
