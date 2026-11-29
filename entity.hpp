@@ -1,6 +1,8 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 
+//used to help create entities in the game
+
 class Entity {
 public:
 	virtual ~Entity() = default;

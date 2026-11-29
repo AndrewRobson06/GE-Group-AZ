@@ -22,6 +22,7 @@ void MenuScene::load()
 		}
 	}
 
+	//load the ui
 	if (!_font.loadFromFile("resources/fonts/RobotoMono-Regular.ttf"))
 	{
 		std::cerr << "Unable to load font. \n";
@@ -38,6 +39,7 @@ void MenuScene::load()
 	_start.setPosition(280.f, 170.f);
 }
 
+//move to the lake scene
 void MenuScene::update(float dt) 
 {
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
@@ -47,6 +49,7 @@ void MenuScene::update(float dt)
 	}
 }
 
+//draw background then text so the text appears on top
 void MenuScene::render(sf::RenderWindow& window) 
 {
 	for (const auto& tile : _bg_tiles)
@@ -94,10 +97,12 @@ void LakeScene::load()
 		}
 	}
 
+	//spawn the player
 	_player = std::make_unique<Player>();
 	_player->set_position({ Parameters::game_width / 2.f, Parameters::tile_size * 3.8f });
 }
 
+//return to the main menu, will adjust so that the player can only retun while they are idle, for example not in a cast
 void LakeScene::update(float dt)
 {
 	if (_player)
@@ -111,6 +116,7 @@ void LakeScene::update(float dt)
 	}
 }
 
+//draw the background first then the player
 void LakeScene::render(sf::RenderWindow& window)
 {
 	for (const auto& tile : _bg_tiles)

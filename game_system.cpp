@@ -12,12 +12,14 @@ sf::Texture& GameSystem::get_player_sheet() { return _player_sheet; }
 
 void GameSystem::set_active_scene(std::shared_ptr<Scene> scene) 
 {
+	//remove the previous scene is one is already running
 	if (_active_scene) 
 	{
 		_active_scene->unload();
 	}
 	_active_scene = scene;
 
+	//swap to the new scene and load its assets
 	if (_active_scene) 
 	{
 		_active_scene->load();
@@ -29,6 +31,7 @@ void GameSystem::start(unsigned int width, unsigned int height, const std::strin
 	sf::RenderWindow window(sf::VideoMode(width, height), title);
 	window.setVerticalSyncEnabled(true);
 
+	//load assets
 	if (!_menu_sheet.loadFromFile("resources/img/mainMenu_sheet.png"))
 	{
 		std::cerr << "Unable to load mainMenu_sheet.png.\n";
@@ -44,12 +47,15 @@ void GameSystem::start(unsigned int width, unsigned int height, const std::strin
 		std::cerr << "Unable to load mainMenu_sheet.png.\n";
 	}
 
+	//open the main menu
 	set_active_scene(inital_scene);
 
 	sf::Clock clock;
 	while (window.isOpen()) 
 	{
 		float dt = clock.restart().asSeconds();
+
+		//close the window
 		sf::Event event;
 		while (window.pollEvent(event)) 
 		{
@@ -68,6 +74,7 @@ void GameSystem::start(unsigned int width, unsigned int height, const std::strin
 		window.display();
 	}
 
+	//unload the scene then close the program
 	if (_active_scene) 
 	{
 		_active_scene->unload();

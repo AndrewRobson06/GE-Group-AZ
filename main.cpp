@@ -5,6 +5,7 @@
 
 int main() 
 {
+    //launch the game
     GameSystem::start(Parameters::game_width, Parameters::game_height, "Lake Scene", std::make_shared<MenuScene>());
     return 0;
 }

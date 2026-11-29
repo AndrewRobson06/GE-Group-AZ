@@ -3,6 +3,8 @@
 #include <string>
 #include <SFML/Graphics.hpp>
 
+//used to help load assets such as sprite sheets and maneg delta time (dt)
+
 class Scene {
 public:
 	virtual ~Scene() = default;

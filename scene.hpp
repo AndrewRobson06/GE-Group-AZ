@@ -4,6 +4,8 @@
 #include "game_system.hpp"
 #include "player.hpp"
 
+//the main menu which has a repeating water sprite and text for the tile and to prompt the player to press space to start playing
+
 class MenuScene : public Scene 
 {
 public:
@@ -17,6 +19,8 @@ private:
 	sf::Text _title;
 	sf::Text _start;
 };
+
+//a repeading lake backgound and the edges are fixed, only the middle part repeats. also contains the player entity
 
 class LakeScene : public Scene 
 {
