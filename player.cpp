@@ -1,7 +1,7 @@
 #include "player.hpp"
 #include "game_system.hpp"
 #include "game_parameters.hpp"
-
+#include <iostream>
 Player::Player()
 {
 	_sprite.setTexture(GameSystem::get_player_sheet());
@@ -9,33 +9,54 @@ Player::Player()
 	_sprite.setOrigin(Parameters::tile_size / 2.f, Parameters::tile_size / 2.f);
 }
 
+void Player::update(float dt)
+{
+	Entity::update(dt);
+	EnterCast(dt);
+
+	if (Player::_in_cast == true)
+	{
+		_sprite.setTextureRect(Parameters::player_cast_rect);
+	}
+	else
+	{
+		_sprite.setTextureRect(Parameters::player_rect);
+	}
+}
+
 void Player::EnterCast(float dt)
 {
-	if (Player::_in_cast = false && sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
+	//testing remove later
+	std::cout << "dt: " << dt << " bite time: " << _bite_time << "\n";
+
+	bool space_pressed = sf::Keyboard::isKeyPressed(sf::Keyboard::Space);
+	bool space_just_pressed = space_pressed && !_space_was_pressed;
+	_space_was_pressed = space_pressed;
+	if (_in_cast == false)
 	{
-		//temp code
-		Player::_bite_time = 5;
-
-		Player::_in_cast = true;
-
-		while (Player::_in_cast = true)
+		if (space_just_pressed)
 		{
-			Player::_bite_time - dt;
+			_in_cast = true;
+			_bite_time = 5.0f; // about 5 seconds
+		}
 
-			if (Player::_bite_time == 0)
-			{
-				GameSystem::set_active_scene(std::make_shared<MinigameScene>());
+	}
+	else
+	{
+		_bite_time -= dt;
 
-				Player::_in_cast = false;
-				Player::_bite_time = 5;
-			}
+		if (_bite_time <= 0.0f)
+		{
+			go_to_minigame = true;
+			_in_cast = false;
+			_bite_time = 5.0f;
+		}
 
-			if (Player::_bite_time > 0 && Player::_in_cast = true && sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
-			{
-				Player::_in_cast = false;
-
-				Player::_bite_time = 5;
-			}
+		else if (space_just_pressed) 
+		{
+			//cancel the cast
+			_in_cast = false;
+			_bite_time = 5.0f;
 		}
 	}
 }

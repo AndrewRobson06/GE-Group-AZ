@@ -48,8 +48,13 @@ struct Parameters {
 	//main menu sprite sheet, background and button background
 	static inline const sf::IntRect menu_bg_rect{ 0,0, 64,64 };
 
+	static inline const sf::IntRect minigame_bg_rect{ 448,0, 64,64 };
+
+	static inline const sf::IntRect minigame_text_box_rect{ 192, 0, 64,64 };
+
 	//player sprite sheet currently just a singular sprite as the player has no animation yet
 	static inline const sf::IntRect player_rect{ 0,0, 64,64 };
+	static inline const sf::IntRect player_cast_rect{ 64,0, 64,64 };
 
 	//the amount of debt they player needs to pay off
 	int debt = 50000;

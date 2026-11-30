@@ -43,6 +43,10 @@ public:
 
 private:
 	std::vector<sf::Sprite> _bg_tiles;
+	sf::Font _font;
+	sf::Text _catch_progress;
+	sf::Text _display_fish;
+	sf::Text _return;
 	//code for hook and fish go here
 
 };
