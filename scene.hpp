@@ -1,0 +1,52 @@
+#pragma once
+#include <vector>
+#include <memory>
+#include "game_system.hpp"
+#include "player.hpp"
+
+//the main menu which has a repeating water sprite and text for the tile and to prompt the player to press space to start playing
+
+class MenuScene : public Scene 
+{
+public:
+	void load() override;
+	void update(float dt) override;
+	void render(sf::RenderWindow& window) override;
+
+private:
+	std::vector<sf::Sprite> _bg_tiles;
+	sf::Font _font;
+	sf::Text _title;
+	sf::Text _start;
+};
+
+//a repeading lake backgound and the edges are fixed, only the middle part repeats. also contains the player entity
+
+class LakeScene : public Scene 
+{
+public: 
+	void load() override;
+	void update(float dt) override;
+	void render(sf::RenderWindow& window) override;
+
+private:
+	std::vector<sf::Sprite> _bg_tiles;
+	std::unique_ptr<Player> _player;
+};
+
+class MinigameScene : public Scene
+{
+public:
+	void load() override;
+	void update(float dt) override;
+	void render(sf::RenderWindow& window) override;
+
+private:
+	std::vector<sf::Sprite> _bg_tiles;
+	sf::Font _font;
+	sf::Text _catch_progress;
+	sf::Text _display_fish;
+	sf::Text _return;
+	//code for hook and fish go here
+
+};

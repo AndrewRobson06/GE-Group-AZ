@@ -1,6 +1,19 @@
-#include <sstream>
-#include <SFML/Graphics.hpp>
+#include <memory>
+#include "game_system.hpp"
+#include "game_parameters.hpp"
+#include "scene.hpp"    
 
+int main() 
+{
+    //launch the game
+    GameSystem::start(Parameters::game_width, Parameters::game_height, "Lake Scene", std::make_shared<MenuScene>());
+    return 0;
+}
+
+
+
+/*
+* old placeholder code from lab_2, to be deleted
 const sf::Keyboard::Key controls[4] = {
     sf::Keyboard::W,   // Player1 UP
     sf::Keyboard::S,   // Player1 Down
@@ -192,4 +205,5 @@ int main() {
         window.display();
     }
     return 0;
-}
+}*/
+
