@@ -22,10 +22,12 @@ public:
 	static sf::Texture& get_menu_sheet();
 	static sf::Texture& get_lake_sheet();
 	static sf::Texture& get_player_sheet();
+	static sf::Texture& get_fish_sheet();
 
 private:
 	static std::shared_ptr<Scene> _active_scene;
 	static sf::Texture _menu_sheet;
 	static sf::Texture _lake_sheet;
 	static sf::Texture _player_sheet;
+	static sf::Texture _fish_sheet;
 };

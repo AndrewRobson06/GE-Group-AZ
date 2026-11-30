@@ -51,10 +51,6 @@ struct Parameters {
 	//player sprite sheet currently just a singular sprite as the player has no animation yet
 	static inline const sf::IntRect player_rect{ 0,0, 64,64 };
 
-	//non constant variables
-
-
-
 	//the amount of debt they player needs to pay off
 	int debt = 50000;
 

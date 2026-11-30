@@ -33,3 +33,16 @@ private:
 	std::vector<sf::Sprite> _bg_tiles;
 	std::unique_ptr<Player> _player;
 };
+
+class MinigameScene : public Scene
+{
+public:
+	void load() override;
+	void update(float dt) override;
+	void render(sf::RenderWindow& window) override;
+
+private:
+	std::vector<sf::Sprite> _bg_tiles;
+	//code for hook and fish go here
+
+};

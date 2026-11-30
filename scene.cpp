@@ -129,3 +129,18 @@ void LakeScene::render(sf::RenderWindow& window)
 		_player->render(window);
 	}
 }
+
+void MinigameScene::load()
+{
+
+}
+
+void MinigameScene::update(float dt)
+{
+
+}
+
+void MinigameScene::render(sf::RenderWindow& window)
+{
+
+}

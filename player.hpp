@@ -7,4 +7,10 @@ class Player : public Entity
 {
 public:
 	Player();
+	void EnterCast(float dt);
+
+private:
+
+	bool _in_cast = false;
+	float _bite_time = 0;
 };

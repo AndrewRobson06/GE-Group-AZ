@@ -5,10 +5,12 @@ std::shared_ptr<Scene> GameSystem::_active_scene = nullptr;
 sf::Texture GameSystem::_menu_sheet;
 sf::Texture GameSystem::_lake_sheet;
 sf::Texture GameSystem::_player_sheet;
+sf::Texture GameSystem::_fish_sheet;
 
 sf::Texture& GameSystem::get_menu_sheet() { return _menu_sheet; }
 sf::Texture& GameSystem::get_lake_sheet() { return _lake_sheet; }
 sf::Texture& GameSystem::get_player_sheet() { return _player_sheet; }
+sf::Texture& GameSystem::get_fish_sheet() { return _fish_sheet; }
 
 void GameSystem::set_active_scene(std::shared_ptr<Scene> scene) 
 {
@@ -44,7 +46,12 @@ void GameSystem::start(unsigned int width, unsigned int height, const std::strin
 
 	if (!_player_sheet.loadFromFile("resources/img/player_sheet.png"))
 	{
-		std::cerr << "Unable to load mainMenu_sheet.png.\n";
+		std::cerr << "Unable to load player_sheet.png.\n";
+	}
+
+	if (!_fish_sheet.loadFromFile("resources/img/fish_sheet.png"))
+	{
+		std::cerr << "Unable to load fish_sheet.png.\n";
 	}
 
 	//open the main menu
