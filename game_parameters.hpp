@@ -13,7 +13,7 @@ struct Parameters {
 
 	//resolution for the game
 	static constexpr int game_width = grid_cols * tile_size;
-	static constexpr int grid_cols = grid_rows * tile_size;
+	static constexpr int game_height = grid_rows * tile_size;
 
 	/*
 	Variables for the fish rarity chances
@@ -51,6 +51,7 @@ struct Parameters {
 	static inline const float hook_offset_wall = 10.f;
 	static inline const float velocity = 1.0f;
 
+
 	//main menu sprite sheet, background and button background
 	static inline const sf::IntRect menu_bg_rect{ 0,0, 64,64 };
 
@@ -65,12 +66,12 @@ struct Parameters {
 	static inline const sf::IntRect minigame_hook{ 0, 0, 64, 64 };
 
 	//catch progress percentage
-	float progress_percentage = 0;
+	static inline float progress_percentage = 0;
 
 	//the amount of debt they player needs to pay off
-	int debt = 50000;
+	static inline int debt = 50000;
 
 	//Fish and hook overlap
-	bool is_overlapping_fish_hook = false;
+	static inline bool is_overlapping_fish_hook = false;
 
 };

@@ -21,7 +21,7 @@ void Fish::update(float dt)
     const float fish_x = Entity::_position.x;
     const float fish_y = Entity::_position.y;
 
-    if (fish_y + Parameters::fish_radius > Parameters::grid_cols) {
+    if (fish_y + Parameters::fish_radius > Parameters::game_height) {
         // bottom wall
         _fish_velocity.x *= Parameters::velocity;
         _fish_velocity.y *= -Parameters::velocity;

@@ -30,19 +30,19 @@ void Hook::update(float dt)
     sf::Vector2f direction(0.0f, 0.0f);
 
     if ((sf::Keyboard::isKeyPressed(controls[0]) || sf::Keyboard::isKeyPressed(controls[4])) &&
-        hook.getPosition().y > hook_size.y / 2.f) {
+        get_position().y > Parameters::hook_size.y / 2.f) {
         direction.y--;
     }
     if ((sf::Keyboard::isKeyPressed(controls[1]) || sf::Keyboard::isKeyPressed(controls[5])) &&
-        hook.getPosition().y < game_height - hook_size.y / 2.f) {
+        get_position().y < Parameters::game_height - Parameters::hook_size.y / 2.f) {
         direction.y++;
     }
     if ((sf::Keyboard::isKeyPressed(controls[2]) || sf::Keyboard::isKeyPressed(controls[6])) &&
-        hook.getPosition().x > hook_size.x / 2.f) {
+        get_position().x > Parameters::hook_size.x / 2.f) {
         direction.x--;
     }
     if ((sf::Keyboard::isKeyPressed(controls[3]) || sf::Keyboard::isKeyPressed(controls[7])) &&
-        hook.getPosition().x < game_width - hook_size.x / 2.f) {
+        get_position().x < Parameters::game_width - Parameters::hook_size.x / 2.f) {
         direction.x++;
     }
 
@@ -51,27 +51,27 @@ void Hook::update(float dt)
         direction /= length;
     }
 
-    hook.move(sf::Vector2f(direction.x * Parameters::hook_speed * dt, direction.y * Parameters::hook_speed * dt));
+    move(sf::Vector2f(direction.x * Parameters::hook_speed * dt, direction.y * Parameters::hook_speed * dt));
 
     // check hook collision
-    const float hook_x = hook.getPosition().x;
-    const float hook_y = hook.getPosition().y;
+    const float hook_x = get_position().x;
+    const float hook_y = get_position().y;
 
-    if (hook_y + hook_size.y / 2.f > game_height) {
+    if (hook_y + Parameters::hook_size.y / 2.f > Parameters::game_height) {
         // bottom wall
-        Entity::move(sf::Vector2f(0.f, -10.f));
+        move(sf::Vector2f(0.f, -10.f));
     }
-    else if (hook_y - hook_size.y / 2.f < 0.f) {
+    else if (hook_y - Parameters::hook_size.y / 2.f < 0.f) {
         // top wall
-        Entity::move(sf::Vector2f(0.f, 10.f));
+        move(sf::Vector2f(0.f, 10.f));
     }
-    if (hook_x - hook_size.x / 2.f < 0.f) {
+    if (hook_x - Parameters::hook_size.x / 2.f < 0.f) {
         // left wall
-        Entity::move(sf::Vector2f(10.f, 0.f));
+        move(sf::Vector2f(10.f, 0.f));
     }
-    else if (hook_x + hook_size.x / 2.f > game_width) {
+    else if (hook_x + Parameters::hook_size.x / 2.f > Parameters::game_width) {
         // right wall
-        Entity::move(sf::Vector2f(-10.f, 0.f));
+        move(sf::Vector2f(-10.f, 0.f));
     }
 
 }

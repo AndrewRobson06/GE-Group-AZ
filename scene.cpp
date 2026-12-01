@@ -5,6 +5,8 @@
 #include "fish_logic.hpp"
 #include "hook.hpp"
 #include <iostream>
+#include <sstream>
+#include <iomanip>
 
 //load the main menu
 
@@ -16,7 +18,7 @@ void MenuScene::load()
 	//repeat the water tile sprite over the whole screen
 	for (int y = 0; y < Parameters::grid_rows; ++y) 
 	{
-		for (int x = 0; x < Parameters::grid_cols; ++x)
+		for (int x = 0; x < Parameters::game_height; ++x)
 		{
 			sf::Sprite tile;
 			tile.setTexture(menu_sheet);
@@ -77,7 +79,7 @@ void LakeScene::load()
 	//sheet_col 0 is the left side of the sheet, 1 is the middle and 2 is the right side
 	for (int y = 0; y < Parameters::grid_rows; ++y)
 	{
-		for (int x = 0; x < Parameters::grid_cols; x++)
+		for (int x = 0; x < Parameters::game_height; x++)
 		{
 			int sheet_col = 1;
 
@@ -85,7 +87,7 @@ void LakeScene::load()
 			{
 				sheet_col = 0;
 			}
-			else if (x == Parameters::grid_cols - 1)
+			else if (x == Parameters::game_height - 1)
 			{
 				sheet_col = 2;
 			}
@@ -149,7 +151,7 @@ void MinigameScene::load()
 	//repeat the water tile sprite over the whole screen
 	for (int y = 0; y < Parameters::grid_rows; ++y)
 	{
-		for (int x = 0; x < Parameters::grid_cols; ++x)
+		for (int x = 0; x < Parameters::game_height; ++x)
 		{
 			sf::Sprite tile;
 			tile.setTexture(fish_sheet);
@@ -190,7 +192,7 @@ void MinigameScene::load()
 	//_get_fish->GetFish();
 
 	_hook = std::make_unique<Hook>();
-	_hook->set_position({ Parameters::hook_offset_wall + Parameters::hook_size.x + Parameters::fish_radius * 2.f, Parameters::grid_cols / 2.f });
+	_hook->set_position({ Parameters::hook_offset_wall + Parameters::hook_size.x + Parameters::fish_radius * 2.f, Parameters::game_height / 2.f });
 
 }
 
@@ -208,11 +210,15 @@ void MinigameScene::update(float dt)
 		_hook->update(dt);
 	}
 
+	const sf::Vector2f hook_position = _hook->get_position();
+	const sf::Vector2f fish_position = _fish->get_position();
+	const float fish_x = fish_position.x;
+	const float fish_y = fish_position.y;
 	if (//fish is overlapping hook
-		fish_x >= Entity::get_position().x - Parameters::fish_radius &&
-		fish_x <= Entity::get_position().x + Parameters::fish_radius &&
-		fish_y >= Entity::get_position().y - Parameters::fish_radius &&
-		fish_y <= Entity::get_position().y + Parameters::fish_radius)
+		fish_x >= hook_position.x - Parameters::fish_radius &&
+		fish_x <= hook_position.x + Parameters::fish_radius &&
+		fish_y >= hook_position.y - Parameters::fish_radius &&
+		fish_y <= hook_position.y + Parameters::fish_radius)
 	{
 		//overlapping set to true, progress bar increases
 		Parameters::is_overlapping_fish_hook = true;
@@ -238,9 +244,11 @@ void MinigameScene::update(float dt)
 	}
 
 	//round to a whole number displaying
+	std::stringstream sstr;
 	sstr << "Progress: " << std::fixed << std::setprecision(0) << Parameters::progress_percentage << "%";
-	percentage_text.setString(sstr.str());
-	percentage_text.setPosition(10.f, 10.f);
+	
+	_catch_progress.setString(sstr.str());
+	_catch_progress.setPosition(10.f, 10.f);
 }
 
 void MinigameScene::render(sf::RenderWindow& window)
@@ -255,6 +263,12 @@ void MinigameScene::render(sf::RenderWindow& window)
 		_fish->render(window);
 	}
 
+
+	if (_hook)
+	{
+		_hook->render(window);
+	}
+
 	window.draw(_catch_progress);
-	// add code to draw hook, fish, image of the caught fish and the stone texture as a backgroudn for the text
+
 }
