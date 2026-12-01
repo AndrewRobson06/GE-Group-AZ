@@ -12,6 +12,8 @@ public:
 	void set_position(const sf::Vector2f& pos);
 	const sf::Vector2f& get_postion() const;
 
+	void move(const sf::Vector2f& pos);
+
 protected:
 	sf::Sprite _sprite;
 	sf::Vector2f _position;

@@ -3,6 +3,7 @@
 #include <memory>
 #include "game_system.hpp"
 #include "player.hpp"
+#include "fish.hpp"
 
 //the main menu which has a repeating water sprite and text for the tile and to prompt the player to press space to start playing
 
@@ -48,5 +49,6 @@ private:
 	sf::Text _display_fish;
 	sf::Text _return;
 	//code for hook and fish go here
+	std::unique_ptr<Fish> _fish;
 
 };

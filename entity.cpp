@@ -15,3 +15,5 @@ void Entity::render(sf::RenderWindow& window)
 {
 	window.draw(_sprite);
 }
+
+void Entity::move(const sf::Vector2f& pos) { _position += pos; }

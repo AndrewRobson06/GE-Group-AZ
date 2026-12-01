@@ -1,6 +1,7 @@
 #include "scene.hpp"
 #include "game_parameters.hpp"
 #include "player.hpp"
+#include "fish.hpp"
 #include <iostream>
 
 //load the main menu
@@ -175,11 +176,19 @@ void MinigameScene::load()
 	_return.setString("Press SPACE to return");
 	_return.setCharacterSize(18);
 	_return.setPosition(30.f, 230.f);
+
+	_fish = std::make_unique<Fish>();
+	_fish->set_position({ Parameters::game_width / 2.f, Parameters::tile_size * 3.8f });
 }
 
 void MinigameScene::update(float dt)
 {
 	//add code to return if fish caugh and subtract value from debt, else return if failure
+
+	if (_fish)
+	{
+		_fish->update(dt);
+	}
 }
 
 void MinigameScene::render(sf::RenderWindow& window)
@@ -187,6 +196,11 @@ void MinigameScene::render(sf::RenderWindow& window)
 	for (const auto& tile : _bg_tiles)
 	{
 		window.draw(tile);
+	}
+
+	if (_fish)
+	{
+		_fish->render(window);
 	}
 
 	window.draw(_catch_progress);

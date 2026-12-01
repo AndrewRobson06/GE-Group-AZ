@@ -9,7 +9,7 @@ struct Parameters {
 	//constant variables
 	static constexpr int tile_size = 64;
 	static constexpr int grid_cols = 13;
-	static constexpr int grid_rows = 5;
+	static constexpr int grid_rows = 8;
 
 	//resolution for the game
 	static constexpr int game_width = grid_cols * tile_size;
@@ -45,6 +45,12 @@ struct Parameters {
 	//45% 
 	static constexpr int common_chance = 46;
 
+	static inline const sf::Vector2f hook_size{ 64.f, 64.f };
+	static inline const float fish_radius = 32.f;
+	static inline const float hook_speed = 400.f;
+	static inline const float hook_offset_wall = 10.f;
+	static inline const float velocity = 1.0f;
+
 	//main menu sprite sheet, background and button background
 	static inline const sf::IntRect menu_bg_rect{ 0,0, 64,64 };
 
@@ -55,6 +61,8 @@ struct Parameters {
 	//player sprite sheet currently just a singular sprite as the player has no animation yet
 	static inline const sf::IntRect player_rect{ 0,0, 64,64 };
 	static inline const sf::IntRect player_cast_rect{ 64,0, 64,64 };
+	static inline const sf::IntRect minigame_fish{ 64, 0, 64, 64 };
+	static inline const sf::IntRect minigame_hook{ 0, 0, 64, 64 };
 
 	//the amount of debt they player needs to pay off
 	int debt = 50000;
