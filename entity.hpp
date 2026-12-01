@@ -10,7 +10,7 @@ public:
 	virtual void render(sf::RenderWindow& window);
 
 	void set_position(const sf::Vector2f& pos);
-	const sf::Vector2f& get_postion() const;
+	const sf::Vector2f& get_position() const;
 
 	void move(const sf::Vector2f& pos);
 

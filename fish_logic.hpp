@@ -4,7 +4,8 @@
 class FishLogic 
 {
 public:
-	int randomise();
+	void create_rand();
+	//int randomise();
 	void GetFish();
 
 private:

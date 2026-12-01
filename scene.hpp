@@ -4,6 +4,7 @@
 #include "game_system.hpp"
 #include "player.hpp"
 #include "fish.hpp"
+#include "fish_logic.hpp"
 
 //the main menu which has a repeating water sprite and text for the tile and to prompt the player to press space to start playing
 
@@ -50,5 +51,6 @@ private:
 	sf::Text _return;
 	//code for hook and fish go here
 	std::unique_ptr<Fish> _fish;
+	std::unique_ptr<FishLogic> _get_fish;
 
 };

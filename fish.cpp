@@ -10,17 +10,18 @@ Fish::Fish()
 	_sprite.setTexture(GameSystem::get_fish_sheet());
 	_sprite.setTextureRect(Parameters::minigame_fish);
 	_sprite.setOrigin(Parameters::tile_size / 2.f, Parameters::tile_size / 2.f);
+
 }
 
 void Fish::update(float dt)
 {
-    //fish.move(_fish_velocity * dt);
+    Entity::move(_fish_velocity * dt);
 
     // check fish collision
-    float fish_x = Entity::_position.x;
-    float fish_y = Entity::_position.y;
+    const float fish_x = Entity::_position.x;
+    const float fish_y = Entity::_position.y;
 
-    if (fish_y + Parameters::fish_radius > Parameters::game_height) {
+    if (fish_y + Parameters::fish_radius > Parameters::grid_cols) {
         // bottom wall
         _fish_velocity.x *= Parameters::velocity;
         _fish_velocity.y *= -Parameters::velocity;

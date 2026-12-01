@@ -2,6 +2,8 @@
 #include "game_parameters.hpp"
 #include "player.hpp"
 #include "fish.hpp"
+#include "fish_logic.hpp"
+#include "hook.hpp"
 #include <iostream>
 
 //load the main menu
@@ -143,6 +145,7 @@ void MinigameScene::load()
 	_bg_tiles.clear();
 	sf::Texture& fish_sheet = GameSystem::get_fish_sheet();
 
+
 	//repeat the water tile sprite over the whole screen
 	for (int y = 0; y < Parameters::grid_rows; ++y)
 	{
@@ -179,6 +182,16 @@ void MinigameScene::load()
 
 	_fish = std::make_unique<Fish>();
 	_fish->set_position({ Parameters::game_width / 2.f, Parameters::tile_size * 3.8f });
+
+	_get_fish->create_rand();
+
+	//_get_fish->randomise();
+
+	//_get_fish->GetFish();
+
+	_hook = std::make_unique<Hook>();
+	_hook->set_position({ Parameters::hook_offset_wall + Parameters::hook_size.x + Parameters::fish_radius * 2.f, Parameters::grid_cols / 2.f });
+
 }
 
 void MinigameScene::update(float dt)
@@ -189,6 +202,45 @@ void MinigameScene::update(float dt)
 	{
 		_fish->update(dt);
 	}
+
+	if (_hook)
+	{
+		_hook->update(dt);
+	}
+
+	if (//fish is overlapping hook
+		fish_x >= Entity::get_position().x - Parameters::fish_radius &&
+		fish_x <= Entity::get_position().x + Parameters::fish_radius &&
+		fish_y >= Entity::get_position().y - Parameters::fish_radius &&
+		fish_y <= Entity::get_position().y + Parameters::fish_radius)
+	{
+		//overlapping set to true, progress bar increases
+		Parameters::is_overlapping_fish_hook = true;
+		if (Parameters::progress_percentage <= 100) {
+			//rarity 0 fish is hooked, progress increases by 15% per second
+			Parameters::progress_percentage += 1 * (dt * 15);
+			//rarity 1 fish is hooked, progress increases by 10% per second
+			//Parameters::progress_percentage += 1 * (dt * 10);
+			//rarity 2 fish is hooked, progress increases by 8% per second
+			//Parameters::progress_percentage += 1 * (dt * 8);
+			//rarity 3 fish is hooked, progress increases by 6% per second
+			//Parameters::progress_percentage += 1 * (dt * 6);
+			//rarity 4 fish is hooked, progress increases by 4% per second
+			//Parameters::progress_percentage += 1 * (dt * 4);
+			//rarity 5 fish is hooked, progress increases by 2% per second
+			//Parameters::progress_percentage += 1 * (dt * 2);
+		}
+	}
+	else
+	{
+		//not overlapping so set to false
+		Parameters::is_overlapping_fish_hook = false;
+	}
+
+	//round to a whole number displaying
+	sstr << "Progress: " << std::fixed << std::setprecision(0) << Parameters::progress_percentage << "%";
+	percentage_text.setString(sstr.str());
+	percentage_text.setPosition(10.f, 10.f);
 }
 
 void MinigameScene::render(sf::RenderWindow& window)
