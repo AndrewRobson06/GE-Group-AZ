@@ -9,7 +9,7 @@ public:
 	void GetFish();
 
 	std::string get_chosen_fish() const { return _chosen_fish; }
-	int get_value() const { return _value; }
+	std::string get_value() const { return _value; }
 	int get_rarity() const { return _rarity; }
 	
 private:
@@ -21,7 +21,7 @@ private:
 	int _fish_rarity = 0;
 
 	//the value of the fish
-	int _value = 0;
+	std::string _value = 0;
 
 	//the rarity of the fish, used to help the fish AI
 	int _rarity = 0;

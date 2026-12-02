@@ -31,10 +31,14 @@ public:
 	void load() override;
 	void update(float dt) override;
 	void render(sf::RenderWindow& window) override;
+	
 
 private:
 	std::vector<sf::Sprite> _bg_tiles;
 	std::unique_ptr<Player> _player;
+	sf::Font _font;
+	sf::Text _debt;
+	//int _debt_amount = 50000;
 };
 
 class MinigameScene : public Scene

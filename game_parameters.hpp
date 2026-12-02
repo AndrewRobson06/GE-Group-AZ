@@ -106,11 +106,9 @@ struct Parameters {
 	static inline const sf::IntRect minigame_fish{ 64, 0, 64, 64 };
 	static inline const sf::IntRect minigame_hook{ 0, 0, 64, 64 };
 
+	static inline int debt_amount = 50000;
 	//catch progress percentage
-	static inline float progress_percentage = 0;
-
-	//the amount of debt they player needs to pay off
-	static inline int debt = 50000;
+	static inline float progress_percentage = 25;
 
 	//Fish and hook overlap
 	static inline bool is_overlapping_fish_hook = false;

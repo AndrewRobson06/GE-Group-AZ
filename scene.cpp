@@ -103,6 +103,16 @@ void LakeScene::load()
 		}
 	}
 
+	if (!_font.loadFromFile("resources/fonts/RobotoMono-Regular.ttf"))
+	{
+		std::cerr << "Unable to load font. \n";
+	}
+
+	_debt.setFont(_font);
+	_debt.setString("DEBT:" + std::to_string(Parameters::debt_amount) + "g");
+	_debt.setCharacterSize(42);
+	_debt.setPosition(50.f, 420.f);
+
 	//spawn the player
 	_player = std::make_unique<Player>();
 	_player->set_position({ Parameters::game_width / 2.f, Parameters::tile_size * 3.8f });
@@ -140,6 +150,8 @@ void LakeScene::render(sf::RenderWindow& window)
 	{
 		_player->render(window);
 	}
+
+	window.draw(_debt);
 }
 
 void MinigameScene::load()
@@ -219,7 +231,7 @@ void MinigameScene::load()
 	_get_fish->GetFish();
 
 	_display_fish.setFont(_font);
-	_display_fish.setString("You caught a: " + _get_fish->get_chosen_fish() + "! Value: " + std::to_string(_get_fish->get_value()) + "g");
+	_display_fish.setString("You caught a: " + _get_fish->get_chosen_fish() + "! Value: " + _get_fish->get_value() + "g");
 
 	if (_get_fish->get_rarity() == 0) // common
 	{
@@ -435,15 +447,23 @@ void MinigameScene::load()
 void MinigameScene::update(float dt)
 {
 	//add code to return if fish caugh and subtract value from debt, else return if failure
-
+	
 	if (_fish)
 	{
-		_fish->update(dt);
+		if (Parameters::progress_percentage < 100)
+		{
+			_fish->update(dt);
+		}
+		
 	}
 
 	if (_hook)
 	{
-		_hook->update(dt);
+		if (Parameters::progress_percentage < 100)
+		{
+			_hook->update(dt);
+		}
+		
 	}
 
 	const sf::Vector2f hook_position = _hook->get_position();
@@ -472,11 +492,17 @@ void MinigameScene::update(float dt)
 			//rarity 5 fish is hooked, progress increases by 2% per second
 			//Parameters::progress_percentage += 1 * (dt * 2);
 		}
+		
 	}
 	else
 	{
 		//not overlapping so set to false
 		Parameters::is_overlapping_fish_hook = false;
+		if (Parameters::progress_percentage < 100)
+		{
+			Parameters::progress_percentage -= 1 * (dt * 10);
+		}
+		
 	}
 
 	//round to a whole number displaying
@@ -485,6 +511,25 @@ void MinigameScene::update(float dt)
 	
 	_catch_progress.setString(sstr.str());
 	_catch_progress.setPosition(10.f, 10.f);
+
+	if (Parameters::progress_percentage >= 100)
+	{
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
+		{
+			GameSystem::set_active_scene(std::make_shared<LakeScene>());
+
+			Parameters::debt_amount -= stoi(_get_fish->get_value());
+
+			Parameters::progress_percentage = 25;
+		}
+	}
+
+	if (Parameters::progress_percentage <= 0)
+	{
+		GameSystem::set_active_scene(std::make_shared<LakeScene>());
+
+		Parameters::progress_percentage = 25;
+	}
 }
 
 void MinigameScene::render(sf::RenderWindow& window)
