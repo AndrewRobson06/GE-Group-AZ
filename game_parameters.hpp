@@ -57,7 +57,9 @@ struct Parameters {
 
 	static inline const sf::IntRect minigame_bg_rect{ 448,0, 64,64 };
 
-	static inline const sf::IntRect minigame_text_box_rect{ 192, 0, 64,64 };
+	static inline const sf::IntRect minigame_text_box_bg_rect{ 192, 0, 64,64 };
+
+	static inline const sf::IntRect minigame_text_box_rect{ 320, 0, 64,64 };
 
 	//player sprite sheet currently just a singular sprite as the player has no animation yet
 	static inline const sf::IntRect player_rect{ 0,0, 64,64 };

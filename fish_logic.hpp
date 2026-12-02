@@ -5,9 +5,13 @@ class FishLogic
 {
 public:
 	void create_rand();
-	//int randomise();
+	int randomise();
 	void GetFish();
 
+	std::string get_chosen_fish() const { return _chosen_fish; }
+	int get_value() const { return _value; }
+	int get_rarity() const { return _rarity; }
+	
 private:
 	//int fishID = 0; // Value used to get the fish from the array
 

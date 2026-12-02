@@ -46,9 +46,12 @@ public:
 
 private:
 	std::vector<sf::Sprite> _bg_tiles;
+	std::vector<sf::Sprite> _catch_tiles;
+	std::vector<sf::Sprite> _catch_tiles_bg;
 	sf::Font _font;
 	sf::Text _catch_progress;
 	sf::Text _display_fish;
+	sf::Text _value;
 	sf::Text _return;
 	//code for hook and fish go here
 	std::unique_ptr<Fish> _fish;

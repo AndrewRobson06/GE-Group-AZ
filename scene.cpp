@@ -145,6 +145,7 @@ void LakeScene::render(sf::RenderWindow& window)
 void MinigameScene::load()
 {
 	_bg_tiles.clear();
+	_catch_tiles.clear();
 	sf::Texture& fish_sheet = GameSystem::get_fish_sheet();
 
 
@@ -161,6 +162,31 @@ void MinigameScene::load()
 		}
 	}
 
+	//load the background for a succesful catch
+	for (int y = 6; y < Parameters::grid_rows; ++y)
+	{
+		for (int x = 0; x < Parameters::game_height; ++x)
+		{
+			sf::Sprite catch_tile;
+			catch_tile.setTexture(fish_sheet);
+			catch_tile.setTextureRect(Parameters::minigame_text_box_rect);
+			catch_tile.setPosition(static_cast<float>(x * Parameters::tile_size), static_cast<float>(y * Parameters::tile_size));
+			_catch_tiles.push_back(catch_tile);
+		}
+	}
+
+	for (int y = 5; y < Parameters::grid_rows; ++y)
+	{
+		for (int x = 0; x < Parameters::game_height; ++x)
+		{
+			sf::Sprite catch_tile_bg;
+			catch_tile_bg.setTexture(fish_sheet);
+			catch_tile_bg.setTextureRect(Parameters::minigame_text_box_bg_rect);
+			catch_tile_bg.setPosition(static_cast<float>(x * Parameters::tile_size), static_cast<float>(y * Parameters::tile_size));
+			_catch_tiles_bg.push_back(catch_tile_bg);
+		}
+	}
+
 	//load the ui
 	if (!_font.loadFromFile("resources/fonts/RobotoMono-Regular.ttf"))
 	{
@@ -172,24 +198,49 @@ void MinigameScene::load()
 	_catch_progress.setCharacterSize(22);
 	_catch_progress.setPosition(30.f, 30.f);
 
-	_display_fish.setFont(_font);
-	_display_fish.setString("You caught a: "); // + _chosen_fish + " Value: " + _value); 
-	_display_fish.setCharacterSize(22);
-	_display_fish.setPosition(30.f, 200.f);
-
 	_return.setFont(_font);
 	_return.setString("Press SPACE to return");
 	_return.setCharacterSize(18);
-	_return.setPosition(30.f, 230.f);
+	_return.setColor(sf::Color::Black);
+	_return.setPosition(550.f, 480.f);
 
 	_fish = std::make_unique<Fish>();
 	_fish->set_position({ Parameters::game_width / 2.f, Parameters::tile_size * 3.8f });
 
+	_get_fish = std::make_unique<FishLogic>();
+
 	_get_fish->create_rand();
 
-	//_get_fish->randomise();
+	_get_fish->randomise();
 
-	//_get_fish->GetFish();
+	_get_fish->GetFish();
+
+	_display_fish.setFont(_font);
+	_display_fish.setString("You caught a: " + _get_fish->get_chosen_fish() + "! Value: " + std::to_string(_get_fish->get_value()) + "g");
+
+	if (_get_fish->get_rarity() == 0) // common
+	{
+		_display_fish.setColor(sf::Color::Black);
+	}
+	else if (_get_fish->get_rarity() == 1) //uncommon
+	{
+		_display_fish.setColor(sf::Color::Green);
+	}
+	else if (_get_fish->get_rarity() == 2) //rare
+	{
+		_display_fish.setColor(sf::Color(235, 103, 52)); //orange
+	}
+	else if (_get_fish->get_rarity() == 3) //ultra rare
+	{
+		_display_fish.setColor(sf::Color::Magenta);
+	}
+	else if (_get_fish->get_rarity() == 4) //rare
+	{
+		_display_fish.setColor(sf::Color::Red);
+	}
+
+	_display_fish.setCharacterSize(22);
+	_display_fish.setPosition(180.f, 420.f);
 
 	_hook = std::make_unique<Hook>();
 	_hook->set_position({ Parameters::hook_offset_wall + Parameters::hook_size.x + Parameters::fish_radius * 2.f, Parameters::game_height / 2.f });
@@ -270,5 +321,22 @@ void MinigameScene::render(sf::RenderWindow& window)
 	}
 
 	window.draw(_catch_progress);
+
+	if (Parameters::progress_percentage >= 100)
+	{
+		for (const auto& catch_tile_bg : _catch_tiles_bg)
+		{
+			window.draw(catch_tile_bg);
+		}
+
+		for (const auto& catch_tile : _catch_tiles)
+		{
+			window.draw(catch_tile);
+		}
+
+		window.draw(_display_fish);
+
+		window.draw(_return);
+	}
 
 }
