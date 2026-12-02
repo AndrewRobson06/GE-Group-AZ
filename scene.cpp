@@ -231,7 +231,7 @@ void MinigameScene::load()
 	_get_fish->GetFish();
 
 	_display_fish.setFont(_font);
-	_display_fish.setString("You caught a: " + _get_fish->get_chosen_fish() + "! Value: " + _get_fish->get_value() + "g");
+	_display_fish.setString("You caught a: " + _get_fish->get_chosen_fish() + "! Value: " + std::to_string(_get_fish->get_value()) + "g");
 
 	if (_get_fish->get_rarity() == 0) // common
 	{
@@ -516,11 +516,11 @@ void MinigameScene::update(float dt)
 	{
 		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
 		{
-			GameSystem::set_active_scene(std::make_shared<LakeScene>());
-
-			Parameters::debt_amount -= stoi(_get_fish->get_value());
+			Parameters::debt_amount -= _get_fish->get_value();
 
 			Parameters::progress_percentage = 25;
+
+			GameSystem::set_active_scene(std::make_shared<LakeScene>());
 		}
 	}
 

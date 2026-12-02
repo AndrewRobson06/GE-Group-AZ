@@ -9,7 +9,7 @@ public:
 	void GetFish();
 
 	std::string get_chosen_fish() const { return _chosen_fish; }
-	std::string get_value() const { return _value; }
+	int get_value() const { return _value; }
 	int get_rarity() const { return _rarity; }
 	
 private:
@@ -21,7 +21,7 @@ private:
 	int _fish_rarity = 0;
 
 	//the value of the fish
-	std::string _value = 0;
+	int _value = 0;
 
 	//the rarity of the fish, used to help the fish AI
 	int _rarity = 0;
@@ -69,7 +69,7 @@ private:
 
 	//List of all common fish
 	std::string _common_fish[2][6] = {
-										{ "Goldfish", "Perch", "Minnow", "Crayfish", "Brwon Trout", "Carp"},
+										{ "Goldfish", "Perch", "Minnow", "Crayfish", "Brown Trout", "Carp"},
 										{ "10",		  "13",	   "9",		 "15",		 "18",			"12"}
 	};
 
