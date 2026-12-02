@@ -228,7 +228,7 @@ void MinigameScene::load()
 	}
 	else if (_get_fish->get_rarity() == 2) //rare
 	{
-		_display_fish.setColor(sf::Color(235, 103, 52)); //orange
+		_display_fish.setColor(sf::Color::Blue);
 	}
 	else if (_get_fish->get_rarity() == 3) //ultra rare
 	{
