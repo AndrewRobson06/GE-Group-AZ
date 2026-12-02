@@ -31,6 +31,8 @@ private:
 
 	bool _hit;
 
+	sf::IntRect _chosen_fish_rect{ 0, 0, 64,64 };
+
 	//all values are placeholders and will be changed
 
 	//List of all legendary fish

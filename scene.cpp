@@ -147,6 +147,9 @@ void MinigameScene::load()
 	_bg_tiles.clear();
 	_catch_tiles.clear();
 	sf::Texture& fish_sheet = GameSystem::get_fish_sheet();
+	sf::Sprite chosen_fish;
+	chosen_fish.setTexture(fish_sheet);
+	bool found_fish = false;
 
 
 	//repeat the water tile sprite over the whole screen
@@ -238,6 +241,188 @@ void MinigameScene::load()
 	{
 		_display_fish.setColor(sf::Color::Red);
 	}
+
+	while (found_fish == false) 
+	{
+		if (_get_fish->get_chosen_fish() == "Goldfish")
+		{
+			chosen_fish.setTextureRect(Parameters::goldfish_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Perch")
+		{
+			chosen_fish.setTextureRect(Parameters::perch_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Minnow")
+		{
+			chosen_fish.setTextureRect(Parameters::minnow_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Crayfish")
+		{
+			chosen_fish.setTextureRect(Parameters::crayfish_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Brown Trout")
+		{
+			chosen_fish.setTextureRect(Parameters::brown_trout_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Carp")
+		{
+			chosen_fish.setTextureRect(Parameters::carp_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Bluegill")
+		{
+			chosen_fish.setTextureRect(Parameters::bluegill_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Crab")
+		{
+			chosen_fish.setTextureRect(Parameters::crab_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Salmon")
+		{
+			chosen_fish.setTextureRect(Parameters::salmon_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Rainbow Trout")
+		{
+			chosen_fish.setTextureRect(Parameters::rainbow_trout_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Bass")
+		{
+			chosen_fish.setTextureRect(Parameters::bass_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Shad")
+		{
+			chosen_fish.setTextureRect(Parameters::shad_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Steelhead Trout")
+		{
+			chosen_fish.setTextureRect(Parameters::steelhead_trout_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Catfish")
+		{
+			chosen_fish.setTextureRect(Parameters::catfish_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Char")
+		{
+			chosen_fish.setTextureRect(Parameters::char_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "American Eel")
+		{
+			chosen_fish.setTextureRect(Parameters::american_eel_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Gar")
+		{
+			chosen_fish.setTextureRect(Parameters::gar_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "White Bass")
+		{
+			chosen_fish.setTextureRect(Parameters::white_bass_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Pike")
+		{
+			chosen_fish.setTextureRect(Parameters::pike_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Arowana")
+		{
+			chosen_fish.setTextureRect(Parameters::arowana_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Neon Tetra")
+		{
+			chosen_fish.setTextureRect(Parameters::neon_tetra_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Zebra Pleco")
+		{
+			chosen_fish.setTextureRect(Parameters::zebra_pleco_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Lamprey")
+		{
+			chosen_fish.setTextureRect(Parameters::lamprey_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Piranha")
+		{
+			chosen_fish.setTextureRect(Parameters::piranha_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Archerfish")
+		{
+			chosen_fish.setTextureRect(Parameters::archerfish_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Sturgeon")
+		{
+			chosen_fish.setTextureRect(Parameters::sturgeon_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Blue Crayfish")
+		{
+			chosen_fish.setTextureRect(Parameters::blue_crayfish_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Koi")
+		{
+			chosen_fish.setTextureRect(Parameters::koi_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Vampire Crab")
+		{
+			chosen_fish.setTextureRect(Parameters::vampire_crab_rect);
+
+			found_fish = true;
+		}
+
+		chosen_fish.setPosition(50.f, 420.f);
+		_display_chosen_fish.push_back(chosen_fish);
+	}
+
 
 	_display_fish.setCharacterSize(22);
 	_display_fish.setPosition(180.f, 420.f);
@@ -333,6 +518,14 @@ void MinigameScene::render(sf::RenderWindow& window)
 		{
 			window.draw(catch_tile);
 		}
+
+		for (const auto& chosen_fish : _display_chosen_fish)
+		{
+			window.draw(chosen_fish);
+		}
+
+		//for (cosnt)
+		//window.draw(chosen_fish);
 
 		window.draw(_display_fish);
 
