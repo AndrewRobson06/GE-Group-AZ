@@ -266,7 +266,11 @@ void MinigameScene::load()
 	_return.setPosition(550.f, 480.f);
 
 	_fish = std::make_unique<Fish>();
-	_fish->set_position({ Parameters::game_width / 2.f, Parameters::tile_size * 3.8f });
+
+	//randomising where the fish is placed each game
+	float random_x_position = static_cast<float>(std::rand() % static_cast<int>(Parameters::game_width));
+	float random_y_position = static_cast<float>(std::rand() % static_cast<int>(Parameters::game_height));
+	_fish->set_position({ random_x_position, random_y_position });
 
 	_get_fish = std::make_unique<FishLogic>();
 
@@ -488,6 +492,7 @@ void MinigameScene::load()
 	_hook = std::make_unique<Hook>();
 	_hook->set_position({ Parameters::hook_offset_wall + Parameters::hook_size.x + Parameters::fish_radius * 2.f, Parameters::game_height / 2.f });
 
+	_ai = std::make_unique<SteeringComponent>(_fish.get(), _hook.get(), 60.f);
 }
 
 void MinigameScene::update(float dt)
@@ -499,6 +504,9 @@ void MinigameScene::update(float dt)
 		if (Parameters::progress_percentage < 100)
 		{
 			_fish->update(dt);
+
+			_ai->update(dt);
+			
 		}
 		
 	}
@@ -564,7 +572,7 @@ void MinigameScene::update(float dt)
 		{
 			Parameters::debt_amount -= _get_fish->get_value();
 
-			Parameters::progress_percentage = 25;
+			Parameters::progress_percentage = 35;
 
 			GameSystem::set_active_scene(std::make_shared<LakeScene>());
 		}
@@ -574,7 +582,7 @@ void MinigameScene::update(float dt)
 	{
 		GameSystem::set_active_scene(std::make_shared<LakeScene>());
 
-		Parameters::progress_percentage = 25;
+		Parameters::progress_percentage = 35;
 	}
 }
 

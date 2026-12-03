@@ -23,3 +23,9 @@ void Entity::move(const sf::Vector2f& pos)
 	_position += pos;
 	_sprite.setPosition(_position);
 }
+
+Component::~Component()
+{
+}
+
+Component::Component(Entity* const p) : _parent(p), _for_deletion(false) {}

@@ -6,7 +6,9 @@
 
 int main() 
 {
-    
+    //randomise the seed
+    std::srand(std::time(nullptr));
+
     //launch the game
     GameSystem::start(Parameters::game_width, Parameters::game_height, "FIH", std::make_shared<MenuScene>());
 

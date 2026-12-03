@@ -108,7 +108,7 @@ struct Parameters {
 
 	static inline int debt_amount = 25000;
 	//catch progress percentage
-	static inline float progress_percentage = 25;
+	static inline float progress_percentage = 35;
 
 	static inline float bite_time = 5.0f;
 

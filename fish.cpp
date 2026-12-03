@@ -4,6 +4,8 @@
 #include "fish_logic.hpp"
 #include "entity.hpp"
 #include <iostream>
+#include <cmath>
+#include <SFML/System.hpp>
 
 Fish::Fish()
 {
@@ -46,3 +48,50 @@ void Fish::update(float dt)
         Entity::move(sf::Vector2f(-10.f, 0.f));
     }
 }
+
+SteeringOutput SteeringBehaviours::flee(const sf::Vector2f& target, const sf::Vector2f& self) {
+    auto length = [](const sf::Vector2f& v) -> float {
+        return std::sqrt(v.x * v.x + v.y * v.y);
+        };
+
+    SteeringOutput steering{};
+    steering.direction = self - target;
+    steering.direction = steering.direction / length(steering.direction);
+    steering.rotation = 0.0f;
+    return steering;
+}
+
+void SteeringComponent::update(const float& dt) {
+
+    auto distance = [](const sf::Vector2f& a, const sf::Vector2f& b) -> float {
+        return std::sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
+        };
+
+    // If target (player) is less than 50 pixels away flee
+    if (distance(_parent->get_position(), _hook->get_position()) < 50.0f) {
+        SteeringOutput output = SteeringBehaviours::flee(_hook->get_position(), _parent->get_position());
+        move(output.direction * _max_speed * dt);
+    }
+}
+
+SteeringComponent::SteeringComponent(Entity* p, Entity* hook, float max_speed)
+    : _hook(hook), _max_speed(max_speed), Component(p) {}
+    
+    bool SteeringComponent::valid_move(const sf::Vector2f& pos) const {
+        if (pos.x < 0.0f || pos.x > Parameters::game_width ||
+            pos.y < 0.0f || pos.y > Parameters::game_height) {
+            return false;
+        }
+        return true;
+    }
+
+    void SteeringComponent::move(const sf::Vector2f& p) {
+        sf::Vector2f new_pos = _parent->get_position() + p;
+        if (valid_move(new_pos)) {
+            _parent->set_position(new_pos);
+        }
+    }
+
+    void SteeringComponent::move(float x, float y) {
+        move(sf::Vector2f(x, y));
+    }
