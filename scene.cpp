@@ -5,6 +5,7 @@
 #include "fish_logic.hpp"
 #include "hook.hpp"
 #include <iostream>
+#include <cstdlib>
 #include <sstream>
 #include <iomanip>
 
@@ -60,6 +61,11 @@ void MenuScene::load()
 	_input_type.setCharacterSize(25);
 	_input_type.setPosition(30.f, 380.f);
 
+	_exit.setFont(_font);
+	_exit.setString("Press ESCAPE to quit");
+	_exit.setCharacterSize(18);
+	_exit.setPosition(10.f, 10.f);
+
 }
 
 //move to the lake scene
@@ -88,7 +94,10 @@ void MenuScene::update(float dt)
 		_input_type.setString("Control Type: " + Parameters::input_type);
 	}
 
-	
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
+	{
+		std::exit(1);
+	}
 	
 }
 
@@ -105,6 +114,7 @@ void MenuScene::render(sf::RenderWindow& window)
 	window.draw(_restart);
 	window.draw(_input_text);
 	window.draw(_input_type);
+	window.draw(_exit);
 }
 
 
