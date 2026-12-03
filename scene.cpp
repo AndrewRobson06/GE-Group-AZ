@@ -79,7 +79,7 @@ void LakeScene::load()
 	//sheet_col 0 is the left side of the sheet, 1 is the middle and 2 is the right side
 	for (int y = 0; y < Parameters::grid_rows; ++y)
 	{
-		for (int x = 0; x < Parameters::game_height; x++)
+		for (int x = 0; x < Parameters::grid_cols; x++)
 		{
 			int sheet_col = 1;
 
@@ -87,7 +87,7 @@ void LakeScene::load()
 			{
 				sheet_col = 0;
 			}
-			else if (x == Parameters::game_height - 1)
+			else if (x == Parameters::grid_cols - 1)
 			{
 				sheet_col = 2;
 			}
@@ -112,6 +112,16 @@ void LakeScene::load()
 	_debt.setString("DEBT:" + std::to_string(Parameters::debt_amount) + "g");
 	_debt.setCharacterSize(42);
 	_debt.setPosition(50.f, 420.f);
+
+	_how_to_cast.setFont(_font);
+	_how_to_cast.setString("Press SPACE to cast. Press again to cancel");
+	_how_to_cast.setCharacterSize(20);
+	_how_to_cast.setPosition( {Parameters::game_width / 5.f, 300.f});
+
+	_how_to_win.setFont(_font);
+	_how_to_win.setString("Keep your hook over the fish to catch it");
+	_how_to_win.setCharacterSize(20);
+	_how_to_win.setPosition({ Parameters::game_width / 5.f, 340.f });
 
 	//spawn the player
 	_player = std::make_unique<Player>();
@@ -152,6 +162,8 @@ void LakeScene::render(sf::RenderWindow& window)
 	}
 
 	window.draw(_debt);
+	window.draw(_how_to_cast);
+	window.draw(_how_to_win);
 }
 
 void MinigameScene::load()
@@ -231,7 +243,7 @@ void MinigameScene::load()
 	_get_fish->GetFish();
 
 	_display_fish.setFont(_font);
-	_display_fish.setString("You caught a: " + _get_fish->get_chosen_fish() + "! Value: " + std::to_string(_get_fish->get_value()) + "g");
+	_display_fish.setString("You caught a " + _get_fish->get_chosen_fish() + "! Value: " + std::to_string(_get_fish->get_value()) + "g");
 
 	if (_get_fish->get_rarity() == 0) // common
 	{
@@ -239,7 +251,7 @@ void MinigameScene::load()
 	}
 	else if (_get_fish->get_rarity() == 1) //uncommon
 	{
-		_display_fish.setColor(sf::Color::Green);
+		_display_fish.setColor(sf::Color(26, 97, 4)); //darker green
 	}
 	else if (_get_fish->get_rarity() == 2) //rare
 	{

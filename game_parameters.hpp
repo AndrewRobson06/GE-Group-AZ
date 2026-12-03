@@ -106,7 +106,7 @@ struct Parameters {
 	static inline const sf::IntRect minigame_fish{ 64, 0, 64, 64 };
 	static inline const sf::IntRect minigame_hook{ 0, 0, 64, 64 };
 
-	static inline int debt_amount = 50000;
+	static inline int debt_amount = 25000;
 	//catch progress percentage
 	static inline float progress_percentage = 25;
 

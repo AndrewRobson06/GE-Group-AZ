@@ -38,7 +38,9 @@ private:
 	std::unique_ptr<Player> _player;
 	sf::Font _font;
 	sf::Text _debt;
-	//int _debt_amount = 50000;
+	sf::Text _how_to_cast;
+	sf::Text _how_to_move;
+	sf::Text _how_to_win;
 };
 
 class MinigameScene : public Scene
