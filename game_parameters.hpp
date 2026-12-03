@@ -89,7 +89,7 @@ struct Parameters {
 
 	//ultra rare fish
 	static inline const sf::IntRect neon_tetra_rect{ 448, 64, 64,64 };
-	static inline const sf::IntRect zebra_pleco_rect{ 320, 64, 64,64 };
+	static inline const sf::IntRect zebra_pleco_rect{ 320, 192, 64,64 };
 	static inline const sf::IntRect lamprey_rect{ 384, 192, 64,64 };
 	static inline const sf::IntRect piranha_rect{ 0, 256, 64,64 };
 	static inline const sf::IntRect archerfish_rect{ 448, 192, 64,64 };
@@ -109,6 +109,8 @@ struct Parameters {
 	static inline int debt_amount = 25000;
 	//catch progress percentage
 	static inline float progress_percentage = 25;
+
+	static inline float bite_time = 5.0f;
 
 	//Fish and hook overlap
 	static inline bool is_overlapping_fish_hook = false;

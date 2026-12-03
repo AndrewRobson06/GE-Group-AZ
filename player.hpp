@@ -18,5 +18,5 @@ private:
 	bool _space_was_pressed = true;
 
 	//about 5 seconds
-	float _bite_time = 5.0f; 
+	//float _bite_time = 5.0f; 
 };

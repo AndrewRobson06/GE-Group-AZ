@@ -135,6 +135,9 @@ void LakeScene::load()
 	_how_to_win.setCharacterSize(20);
 	_how_to_win.setPosition({ Parameters::game_width / 5.f, 340.f });
 
+	_bite_time_text.setFont(_font);
+	_bite_time_text.setCharacterSize(20);
+
 	//spawn the player
 	_player = std::make_unique<Player>();
 	_player->set_position({ Parameters::game_width / 2.f, Parameters::tile_size * 3.8f });
@@ -147,6 +150,12 @@ void LakeScene::update(float dt)
 	{
 		_player->update(dt);
 
+		std::stringstream sstr;
+		sstr << std::fixed << std::setprecision(1) << Parameters::bite_time;
+
+		_bite_time_text.setString(sstr.str());
+		_bite_time_text.setPosition({ Parameters::game_width / 2 - 20, Parameters::game_height / 2 - 80 });
+
 		if (_player->go_to_minigame == true)
 		{
 			GameSystem::set_active_scene(std::make_shared<MinigameScene>());
@@ -158,6 +167,13 @@ void LakeScene::update(float dt)
 			GameSystem::set_active_scene(std::make_shared<MenuScene>());
 		}
 	}
+
+	if (Parameters::debt_amount <= 0)
+	{
+		GameSystem::set_active_scene(std::make_shared<VictoryScene>());
+	}
+
+
 }
 
 //draw the background first then the player
@@ -176,6 +192,12 @@ void LakeScene::render(sf::RenderWindow& window)
 	window.draw(_debt);
 	window.draw(_how_to_cast);
 	window.draw(_how_to_win);
+
+	if (Parameters::bite_time < 5)
+	{
+		window.draw(_bite_time_text);
+	}
+	
 }
 
 void MinigameScene::load()
@@ -601,4 +623,68 @@ void MinigameScene::render(sf::RenderWindow& window)
 		window.draw(_return);
 	}
 
+}
+
+void VictoryScene::load()
+{
+	_bg_tiles.clear();
+	sf::Texture& menu_sheet = GameSystem::get_menu_sheet();
+
+	//repeat the water tile sprite over the whole screen
+	for (int y = 0; y < Parameters::grid_rows; ++y)
+	{
+		for (int x = 0; x < Parameters::game_height; ++x)
+		{
+			sf::Sprite tile;
+			tile.setTexture(menu_sheet);
+			tile.setTextureRect(Parameters::menu_bg_rect);
+			tile.setPosition(static_cast<float>(x * Parameters::tile_size), static_cast<float>(y * Parameters::tile_size));
+			_bg_tiles.push_back(tile);
+		}
+	}
+
+	//check if font loaded
+	if (!_font.loadFromFile("resources/fonts/RobotoMono-Regular.ttf"))
+	{
+		std::cerr << "Unable to load font. \n";
+	}
+
+	_victory_text.setFont(_font);
+	_victory_text.setString("YOU PAYED OFF YOUR DEBT!!!");
+	_victory_text.setCharacterSize(50);
+	_victory_text.setPosition(30.f, 110.f);
+
+	_restart.setFont(_font);
+	_restart.setString("Press ENTER to restart");
+	_restart.setCharacterSize(20);
+	_restart.setPosition(280.f, 270.f);
+
+	_close.setFont(_font);
+	_close.setString("Press ESCAPE to exit");
+	_close.setCharacterSize(20);
+	_close.setPosition(280.f, 330.f);
+}
+
+void VictoryScene::update(float dt)
+{
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Enter))
+	{
+		Parameters::debt_amount = 25000;
+
+		GameSystem::set_active_scene(std::make_shared<MenuScene>());
+	}
+
+	
+}
+
+void VictoryScene::render(sf::RenderWindow& window)
+{
+	for (const auto& tile : _bg_tiles)
+	{
+		window.draw(tile);
+	}
+
+	window.draw(_victory_text);
+	window.draw(_restart);
+	window.draw(_close);
 }

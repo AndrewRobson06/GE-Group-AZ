@@ -39,6 +39,7 @@ private:
 	std::unique_ptr<Player> _player;
 	sf::Font _font;
 	sf::Text _debt;
+	sf::Text _bite_time_text;
 	sf::Text _how_to_cast;
 	sf::Text _how_to_move;
 	sf::Text _how_to_win;
@@ -65,5 +66,21 @@ private:
 	std::unique_ptr<Fish> _fish;
 	std::unique_ptr<Hook> _hook;
 	std::unique_ptr<FishLogic> _get_fish;
+
+};
+
+class VictoryScene : public Scene
+{
+public:
+	void load() override;
+	void update(float dt) override;
+	void render(sf::RenderWindow& window) override;
+	 
+private:
+	std::vector<sf::Sprite> _bg_tiles;
+	sf::Font _font;
+	sf::Text _victory_text;
+	sf::Text _close;
+	sf::Text _restart;
 
 };
