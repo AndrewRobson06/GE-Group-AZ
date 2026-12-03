@@ -6,7 +6,7 @@
 #include "entity.hpp"
 #include <iostream>
 
-const sf::Keyboard::Key controls[8] = {
+/*const sf::Keyboard::Key controls[8] = {
     sf::Keyboard::W,   // Player Up
     sf::Keyboard::S,   // Player Down
     sf::Keyboard::A,   // Player Left
@@ -15,33 +15,52 @@ const sf::Keyboard::Key controls[8] = {
     sf::Keyboard::Down, // Player Down
     sf::Keyboard::Left,  // Player Left
     sf::Keyboard::Right  // Player Right
-};
+};*/
+
+
 
 Hook::Hook()
 {
 	_sprite.setTexture(GameSystem::get_fish_sheet());
 	_sprite.setTextureRect(Parameters::minigame_hook);
 	_sprite.setOrigin(Parameters::tile_size / 2.f, Parameters::tile_size / 2.f);
+
+    if (Parameters::input_type == "Arrow Keys") 
+    {
+        _controls[0] = sf::Keyboard::Up;
+        _controls[1] = sf::Keyboard::Down;
+        _controls[2] = sf::Keyboard::Left;
+        _controls[3] = sf::Keyboard::Right;
+    }
+
+    if (Parameters::input_type == "WASD")
+    {
+        _controls[0] = sf::Keyboard::W;
+        _controls[1] = sf::Keyboard::S;
+        _controls[2] = sf::Keyboard::A;
+        _controls[3] = sf::Keyboard::D;
+    }
 }
 
 void Hook::update(float dt)
 {
+        
     // handle hook movement
     sf::Vector2f direction(0.0f, 0.0f);
 
-    if ((sf::Keyboard::isKeyPressed(controls[0]) || sf::Keyboard::isKeyPressed(controls[4])) &&
+    if ((sf::Keyboard::isKeyPressed(_controls[0])) &&
         get_position().y > Parameters::hook_size.y / 2.f) {
         direction.y--;
     }
-    if ((sf::Keyboard::isKeyPressed(controls[1]) || sf::Keyboard::isKeyPressed(controls[5])) &&
+    if ((sf::Keyboard::isKeyPressed(_controls[1])) &&
         get_position().y < Parameters::game_height - Parameters::hook_size.y / 2.f) {
         direction.y++;
     }
-    if ((sf::Keyboard::isKeyPressed(controls[2]) || sf::Keyboard::isKeyPressed(controls[6])) &&
+    if ((sf::Keyboard::isKeyPressed(_controls[2])) &&
         get_position().x > Parameters::hook_size.x / 2.f) {
         direction.x--;
     }
-    if ((sf::Keyboard::isKeyPressed(controls[3]) || sf::Keyboard::isKeyPressed(controls[7])) &&
+    if ((sf::Keyboard::isKeyPressed(_controls[3])) &&
         get_position().x < Parameters::game_width - Parameters::hook_size.x / 2.f) {
         direction.x++;
     }

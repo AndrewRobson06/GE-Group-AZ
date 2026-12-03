@@ -43,11 +43,23 @@ void MenuScene::load()
 	_start.setString("Press SPACE to start");
 	_start.setCharacterSize(22);
 	_start.setPosition(280.f, 270.f);
+	_start.setColor(sf::Color::Yellow);
 
 	_restart.setFont(_font);
 	_restart.setString("Press R to restart game");
 	_restart.setCharacterSize(25);
 	_restart.setPosition(30.f, 450.f);
+
+	_input_text.setFont(_font);
+	_input_text.setString("Press 1 for Arrow Keys Press 2 for WASD");
+	_input_text.setCharacterSize(25);
+	_input_text.setPosition(30.f, 340.f);
+
+	_input_type.setFont(_font);
+	_input_type.setString("Control Type : " + Parameters::input_type);
+	_input_type.setCharacterSize(25);
+	_input_type.setPosition(30.f, 380.f);
+
 }
 
 //move to the lake scene
@@ -63,6 +75,21 @@ void MenuScene::update(float dt)
 	{
 		Parameters::debt_amount = 25000;
 	}
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num1) && Parameters::input_type == "WASD")
+	{
+		Parameters::input_type = "Arrow Keys";
+		_input_type.setString("Control Type: " + Parameters::input_type);
+	}
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num2) && Parameters::input_type == "Arrow Keys")
+	{
+		Parameters::input_type = "WASD";
+		_input_type.setString("Control Type: " + Parameters::input_type);
+	}
+
+	
+	
 }
 
 //draw background then text so the text appears on top
@@ -76,6 +103,8 @@ void MenuScene::render(sf::RenderWindow& window)
 	window.draw(_title);
 	window.draw(_start);
 	window.draw(_restart);
+	window.draw(_input_text);
+	window.draw(_input_type);
 }
 
 
@@ -258,6 +287,11 @@ void MinigameScene::load()
 	_catch_progress.setString("Catch Progress: "); //catch progress variable);
 	_catch_progress.setCharacterSize(22);
 	_catch_progress.setPosition(30.f, 30.f);
+
+	_controls.setFont(_font);
+	_controls.setString("Controls: " + Parameters::input_type);
+	_controls.setCharacterSize(22);
+	_controls.setPosition(220.f, 10.f);
 
 	_return.setFont(_font);
 	_return.setString("Press SPACE to return");
@@ -598,6 +632,8 @@ void MinigameScene::render(sf::RenderWindow& window)
 
 	window.draw(_catch_progress);
 
+	window.draw(_controls);
+
 	if (Parameters::progress_percentage >= 100)
 	{
 		for (const auto& catch_tile_bg : _catch_tiles_bg)
@@ -619,8 +655,8 @@ void MinigameScene::render(sf::RenderWindow& window)
 		//window.draw(chosen_fish);
 
 		window.draw(_display_fish);
-
 		window.draw(_return);
+		
 	}
 
 }
