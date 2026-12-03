@@ -28,7 +28,7 @@ void MenuScene::load()
 		}
 	}
 
-	//load the ui
+	//check if font loaded
 	if (!_font.loadFromFile("resources/fonts/RobotoMono-Regular.ttf"))
 	{
 		std::cerr << "Unable to load font. \n";
@@ -36,13 +36,18 @@ void MenuScene::load()
 
 	_title.setFont(_font);
 	_title.setString("FIH");
-	_title.setCharacterSize(42);
-	_title.setPosition(300.f, 90.f);
+	_title.setCharacterSize(80);
+	_title.setPosition(335, 100);
 
 	_start.setFont(_font);
 	_start.setString("Press SPACE to start");
 	_start.setCharacterSize(22);
-	_start.setPosition(280.f, 170.f);
+	_start.setPosition(280.f, 270.f);
+
+	_restart.setFont(_font);
+	_restart.setString("Press R to restart game");
+	_restart.setCharacterSize(25);
+	_restart.setPosition(30.f, 450.f);
 }
 
 //move to the lake scene
@@ -52,6 +57,11 @@ void MenuScene::update(float dt)
 	{
 		GameSystem::set_active_scene(std::make_shared<LakeScene>());
 
+	}
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::R))
+	{
+		Parameters::debt_amount = 25000;
 	}
 }
 
@@ -65,6 +75,7 @@ void MenuScene::render(sf::RenderWindow& window)
 
 	window.draw(_title);
 	window.draw(_start);
+	window.draw(_restart);
 }
 
 
@@ -103,6 +114,7 @@ void LakeScene::load()
 		}
 	}
 
+	//check if font loaded
 	if (!_font.loadFromFile("resources/fonts/RobotoMono-Regular.ttf"))
 	{
 		std::cerr << "Unable to load font. \n";
@@ -214,7 +226,7 @@ void MinigameScene::load()
 		}
 	}
 
-	//load the ui
+	//check if font loaded
 	if (!_font.loadFromFile("resources/fonts/RobotoMono-Regular.ttf"))
 	{
 		std::cerr << "Unable to load font. \n";

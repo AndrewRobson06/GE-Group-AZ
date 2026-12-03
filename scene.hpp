@@ -21,6 +21,7 @@ private:
 	sf::Font _font;
 	sf::Text _title;
 	sf::Text _start;
+	sf::Text _restart;
 };
 
 //a repeading lake backgound and the edges are fixed, only the middle part repeats. also contains the player entity
