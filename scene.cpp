@@ -36,6 +36,7 @@ void MenuScene::load()
 	}
 
 	_title.setFont(_font);
+	_title.setColor(sf::Color::Black);
 	_title.setString("FIH");
 	_title.setCharacterSize(80);
 	_title.setPosition(335, 100);
@@ -47,22 +48,26 @@ void MenuScene::load()
 	_start.setColor(sf::Color::Yellow);
 
 	_restart.setFont(_font);
+	_restart.setColor(sf::Color::Black);
 	_restart.setString("Press R to restart game");
 	_restart.setCharacterSize(25);
 	_restart.setPosition(30.f, 450.f);
 
 	_input_text.setFont(_font);
+	_input_text.setColor(sf::Color::Black);
 	_input_text.setString("Press 1 for Arrow Keys Press 2 for WASD");
 	_input_text.setCharacterSize(25);
 	_input_text.setPosition(30.f, 340.f);
 
 	_input_type.setFont(_font);
+	_input_type.setColor(sf::Color::Black);
 	_input_type.setString("Control Type : " + Parameters::input_type);
 	_input_type.setCharacterSize(25);
 	_input_type.setPosition(30.f, 380.f);
 
 	_exit.setFont(_font);
-	_exit.setString("Press ESCAPE to quit");
+	_exit.setColor(sf::Color::Black);
+	_exit.setString("Press BACKSPACE to quit");
 	_exit.setCharacterSize(18);
 	_exit.setPosition(10.f, 10.f);
 
@@ -94,7 +99,7 @@ void MenuScene::update(float dt)
 		_input_type.setString("Control Type: " + Parameters::input_type);
 	}
 
-	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::BackSpace))
 	{
 		std::exit(1);
 	}
@@ -190,10 +195,10 @@ void LakeScene::update(float dt)
 		_player->update(dt);
 
 		std::stringstream sstr;
-		sstr << std::fixed << std::setprecision(1) << Parameters::bite_time;
+		sstr << "Bite in " << std::fixed << std::setprecision(1) << Parameters::bite_time;
 
 		_bite_time_text.setString(sstr.str());
-		_bite_time_text.setPosition({ Parameters::game_width / 2 - 20, Parameters::game_height / 2 - 80 });
+		_bite_time_text.setPosition({ Parameters::game_width / 2.5 + 20, Parameters::game_height / 2 - 80 });
 
 		if (_player->go_to_minigame == true)
 		{
@@ -299,6 +304,7 @@ void MinigameScene::load()
 	_catch_progress.setPosition(30.f, 30.f);
 
 	_controls.setFont(_font);
+	_controls.setColor(sf::Color::Black);
 	_controls.setString("Controls: " + Parameters::input_type);
 	_controls.setCharacterSize(22);
 	_controls.setPosition(220.f, 10.f);
@@ -600,6 +606,7 @@ void MinigameScene::update(float dt)
 	sstr << "Progress: " << std::fixed << std::setprecision(0) << Parameters::progress_percentage << "%";
 	
 	_catch_progress.setString(sstr.str());
+	_catch_progress.setColor(sf::Color::Black);
 	_catch_progress.setPosition(10.f, 10.f);
 
 	if (Parameters::progress_percentage >= 100)
