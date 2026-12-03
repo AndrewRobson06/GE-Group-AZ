@@ -26,9 +26,8 @@ void Player::update(float dt)
 
 void Player::EnterCast(float dt)
 {
-	//testing remove later
-	std::cout << "dt: " << dt << " bite time: " << _bite_time << "\n";
-
+	
+	//stops player from imediatly going into a cast from the main menu 
 	bool space_pressed = sf::Keyboard::isKeyPressed(sf::Keyboard::Space);
 	bool space_just_pressed = space_pressed && !_space_was_pressed;
 	_space_was_pressed = space_pressed;
@@ -37,26 +36,26 @@ void Player::EnterCast(float dt)
 		if (space_just_pressed)
 		{
 			_in_cast = true;
-			_bite_time = 5.0f; // about 5 seconds
+			Parameters::bite_time = 5.0f; // about 5 seconds
 		}
 
 	}
 	else
 	{
-		_bite_time -= dt;
+		Parameters::bite_time -= dt;
 
-		if (_bite_time <= 0.0f)
+		if (Parameters::bite_time <= 0.0f)
 		{
 			go_to_minigame = true;
 			_in_cast = false;
-			_bite_time = 5.0f;
+			Parameters::bite_time = 5.0f;
 		}
 
 		else if (space_just_pressed) 
 		{
 			//cancel the cast
 			_in_cast = false;
-			_bite_time = 5.0f;
+			Parameters::bite_time = 5.0f;
 		}
 	}
 }

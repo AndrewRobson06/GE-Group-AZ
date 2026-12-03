@@ -4,9 +4,14 @@
 class FishLogic 
 {
 public:
+	void create_rand();
 	int randomise();
 	void GetFish();
 
+	std::string get_chosen_fish() const { return _chosen_fish; }
+	int get_value() const { return _value; }
+	int get_rarity() const { return _rarity; }
+	
 private:
 	//int fishID = 0; // Value used to get the fish from the array
 
@@ -25,6 +30,8 @@ private:
 	std::string _chosen_fish = "";
 
 	bool _hit;
+
+	sf::IntRect _chosen_fish_rect{ 0, 0, 64,64 };
 
 	//all values are placeholders and will be changed
 
@@ -62,7 +69,7 @@ private:
 
 	//List of all common fish
 	std::string _common_fish[2][6] = {
-										{ "Goldfish", "Perch", "Minnow", "Crayfish", "Brwon Trout", "Carp"},
+										{ "Goldfish", "Perch", "Minnow", "Crayfish", "Brown Trout", "Carp"},
 										{ "10",		  "13",	   "9",		 "15",		 "18",			"12"}
 	};
 

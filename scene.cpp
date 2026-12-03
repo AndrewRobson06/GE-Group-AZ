@@ -1,7 +1,12 @@
 #include "scene.hpp"
 #include "game_parameters.hpp"
 #include "player.hpp"
+#include "fish.hpp"
+#include "fish_logic.hpp"
+#include "hook.hpp"
 #include <iostream>
+#include <sstream>
+#include <iomanip>
 
 //load the main menu
 
@@ -13,7 +18,7 @@ void MenuScene::load()
 	//repeat the water tile sprite over the whole screen
 	for (int y = 0; y < Parameters::grid_rows; ++y) 
 	{
-		for (int x = 0; x < Parameters::grid_cols; ++x)
+		for (int x = 0; x < Parameters::game_height; ++x)
 		{
 			sf::Sprite tile;
 			tile.setTexture(menu_sheet);
@@ -23,7 +28,7 @@ void MenuScene::load()
 		}
 	}
 
-	//load the ui
+	//check if font loaded
 	if (!_font.loadFromFile("resources/fonts/RobotoMono-Regular.ttf"))
 	{
 		std::cerr << "Unable to load font. \n";
@@ -31,13 +36,18 @@ void MenuScene::load()
 
 	_title.setFont(_font);
 	_title.setString("FIH");
-	_title.setCharacterSize(42);
-	_title.setPosition(300.f, 90.f);
+	_title.setCharacterSize(80);
+	_title.setPosition(335, 100);
 
 	_start.setFont(_font);
 	_start.setString("Press SPACE to start");
 	_start.setCharacterSize(22);
-	_start.setPosition(280.f, 170.f);
+	_start.setPosition(280.f, 270.f);
+
+	_restart.setFont(_font);
+	_restart.setString("Press R to restart game");
+	_restart.setCharacterSize(25);
+	_restart.setPosition(30.f, 450.f);
 }
 
 //move to the lake scene
@@ -47,6 +57,11 @@ void MenuScene::update(float dt)
 	{
 		GameSystem::set_active_scene(std::make_shared<LakeScene>());
 
+	}
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::R))
+	{
+		Parameters::debt_amount = 25000;
 	}
 }
 
@@ -60,6 +75,7 @@ void MenuScene::render(sf::RenderWindow& window)
 
 	window.draw(_title);
 	window.draw(_start);
+	window.draw(_restart);
 }
 
 
@@ -98,6 +114,30 @@ void LakeScene::load()
 		}
 	}
 
+	//check if font loaded
+	if (!_font.loadFromFile("resources/fonts/RobotoMono-Regular.ttf"))
+	{
+		std::cerr << "Unable to load font. \n";
+	}
+
+	_debt.setFont(_font);
+	_debt.setString("DEBT:" + std::to_string(Parameters::debt_amount) + "g");
+	_debt.setCharacterSize(42);
+	_debt.setPosition(50.f, 420.f);
+
+	_how_to_cast.setFont(_font);
+	_how_to_cast.setString("Press SPACE to cast. Press again to cancel");
+	_how_to_cast.setCharacterSize(20);
+	_how_to_cast.setPosition( {Parameters::game_width / 5.f, 300.f});
+
+	_how_to_win.setFont(_font);
+	_how_to_win.setString("Keep your hook over the fish to catch it");
+	_how_to_win.setCharacterSize(20);
+	_how_to_win.setPosition({ Parameters::game_width / 5.f, 340.f });
+
+	_bite_time_text.setFont(_font);
+	_bite_time_text.setCharacterSize(20);
+
 	//spawn the player
 	_player = std::make_unique<Player>();
 	_player->set_position({ Parameters::game_width / 2.f, Parameters::tile_size * 3.8f });
@@ -110,6 +150,12 @@ void LakeScene::update(float dt)
 	{
 		_player->update(dt);
 
+		std::stringstream sstr;
+		sstr << std::fixed << std::setprecision(1) << Parameters::bite_time;
+
+		_bite_time_text.setString(sstr.str());
+		_bite_time_text.setPosition({ Parameters::game_width / 2 - 20, Parameters::game_height / 2 - 80 });
+
 		if (_player->go_to_minigame == true)
 		{
 			GameSystem::set_active_scene(std::make_shared<MinigameScene>());
@@ -121,6 +167,13 @@ void LakeScene::update(float dt)
 			GameSystem::set_active_scene(std::make_shared<MenuScene>());
 		}
 	}
+
+	if (Parameters::debt_amount <= 0)
+	{
+		GameSystem::set_active_scene(std::make_shared<VictoryScene>());
+	}
+
+
 }
 
 //draw the background first then the player
@@ -135,17 +188,32 @@ void LakeScene::render(sf::RenderWindow& window)
 	{
 		_player->render(window);
 	}
+
+	window.draw(_debt);
+	window.draw(_how_to_cast);
+	window.draw(_how_to_win);
+
+	if (Parameters::bite_time < 5)
+	{
+		window.draw(_bite_time_text);
+	}
+	
 }
 
 void MinigameScene::load()
 {
 	_bg_tiles.clear();
+	_catch_tiles.clear();
 	sf::Texture& fish_sheet = GameSystem::get_fish_sheet();
+	sf::Sprite chosen_fish;
+	chosen_fish.setTexture(fish_sheet);
+	bool found_fish = false;
+
 
 	//repeat the water tile sprite over the whole screen
 	for (int y = 0; y < Parameters::grid_rows; ++y)
 	{
-		for (int x = 0; x < Parameters::grid_cols; ++x)
+		for (int x = 0; x < Parameters::game_height; ++x)
 		{
 			sf::Sprite tile;
 			tile.setTexture(fish_sheet);
@@ -155,7 +223,32 @@ void MinigameScene::load()
 		}
 	}
 
-	//load the ui
+	//load the background for a succesful catch
+	for (int y = 6; y < Parameters::grid_rows; ++y)
+	{
+		for (int x = 0; x < Parameters::game_height; ++x)
+		{
+			sf::Sprite catch_tile;
+			catch_tile.setTexture(fish_sheet);
+			catch_tile.setTextureRect(Parameters::minigame_text_box_rect);
+			catch_tile.setPosition(static_cast<float>(x * Parameters::tile_size), static_cast<float>(y * Parameters::tile_size));
+			_catch_tiles.push_back(catch_tile);
+		}
+	}
+
+	for (int y = 5; y < Parameters::grid_rows; ++y)
+	{
+		for (int x = 0; x < Parameters::game_height; ++x)
+		{
+			sf::Sprite catch_tile_bg;
+			catch_tile_bg.setTexture(fish_sheet);
+			catch_tile_bg.setTextureRect(Parameters::minigame_text_box_bg_rect);
+			catch_tile_bg.setPosition(static_cast<float>(x * Parameters::tile_size), static_cast<float>(y * Parameters::tile_size));
+			_catch_tiles_bg.push_back(catch_tile_bg);
+		}
+	}
+
+	//check if font loaded
 	if (!_font.loadFromFile("resources/fonts/RobotoMono-Regular.ttf"))
 	{
 		std::cerr << "Unable to load font. \n";
@@ -166,20 +259,323 @@ void MinigameScene::load()
 	_catch_progress.setCharacterSize(22);
 	_catch_progress.setPosition(30.f, 30.f);
 
-	_display_fish.setFont(_font);
-	_display_fish.setString("You caught a: "); // + _chosen_fish + " Value: " + _value); 
-	_display_fish.setCharacterSize(22);
-	_display_fish.setPosition(30.f, 200.f);
-
 	_return.setFont(_font);
 	_return.setString("Press SPACE to return");
 	_return.setCharacterSize(18);
-	_return.setPosition(30.f, 230.f);
+	_return.setColor(sf::Color::Black);
+	_return.setPosition(550.f, 480.f);
+
+	_fish = std::make_unique<Fish>();
+	_fish->set_position({ Parameters::game_width / 2.f, Parameters::tile_size * 3.8f });
+
+	_get_fish = std::make_unique<FishLogic>();
+
+	_get_fish->create_rand();
+
+	_get_fish->randomise();
+
+	_get_fish->GetFish();
+
+	_display_fish.setFont(_font);
+	_display_fish.setString("You caught a " + _get_fish->get_chosen_fish() + "! Value: " + std::to_string(_get_fish->get_value()) + "g");
+
+	if (_get_fish->get_rarity() == 0) // common
+	{
+		_display_fish.setColor(sf::Color::Black);
+	}
+	else if (_get_fish->get_rarity() == 1) //uncommon
+	{
+		_display_fish.setColor(sf::Color(26, 97, 4)); //darker green
+	}
+	else if (_get_fish->get_rarity() == 2) //rare
+	{
+		_display_fish.setColor(sf::Color::Blue);
+	}
+	else if (_get_fish->get_rarity() == 3) //ultra rare
+	{
+		_display_fish.setColor(sf::Color::Magenta);
+	}
+	else if (_get_fish->get_rarity() == 4) //rare
+	{
+		_display_fish.setColor(sf::Color::Red);
+	}
+
+	while (found_fish == false) 
+	{
+		if (_get_fish->get_chosen_fish() == "Goldfish")
+		{
+			chosen_fish.setTextureRect(Parameters::goldfish_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Perch")
+		{
+			chosen_fish.setTextureRect(Parameters::perch_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Minnow")
+		{
+			chosen_fish.setTextureRect(Parameters::minnow_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Crayfish")
+		{
+			chosen_fish.setTextureRect(Parameters::crayfish_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Brown Trout")
+		{
+			chosen_fish.setTextureRect(Parameters::brown_trout_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Carp")
+		{
+			chosen_fish.setTextureRect(Parameters::carp_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Bluegill")
+		{
+			chosen_fish.setTextureRect(Parameters::bluegill_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Crab")
+		{
+			chosen_fish.setTextureRect(Parameters::crab_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Salmon")
+		{
+			chosen_fish.setTextureRect(Parameters::salmon_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Rainbow Trout")
+		{
+			chosen_fish.setTextureRect(Parameters::rainbow_trout_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Bass")
+		{
+			chosen_fish.setTextureRect(Parameters::bass_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Shad")
+		{
+			chosen_fish.setTextureRect(Parameters::shad_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Steelhead Trout")
+		{
+			chosen_fish.setTextureRect(Parameters::steelhead_trout_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Catfish")
+		{
+			chosen_fish.setTextureRect(Parameters::catfish_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Char")
+		{
+			chosen_fish.setTextureRect(Parameters::char_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "American Eel")
+		{
+			chosen_fish.setTextureRect(Parameters::american_eel_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Gar")
+		{
+			chosen_fish.setTextureRect(Parameters::gar_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "White Bass")
+		{
+			chosen_fish.setTextureRect(Parameters::white_bass_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Pike")
+		{
+			chosen_fish.setTextureRect(Parameters::pike_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Arowana")
+		{
+			chosen_fish.setTextureRect(Parameters::arowana_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Neon Tetra")
+		{
+			chosen_fish.setTextureRect(Parameters::neon_tetra_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Zebra Pleco")
+		{
+			chosen_fish.setTextureRect(Parameters::zebra_pleco_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Lamprey")
+		{
+			chosen_fish.setTextureRect(Parameters::lamprey_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Piranha")
+		{
+			chosen_fish.setTextureRect(Parameters::piranha_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Archerfish")
+		{
+			chosen_fish.setTextureRect(Parameters::archerfish_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Sturgeon")
+		{
+			chosen_fish.setTextureRect(Parameters::sturgeon_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Blue Crayfish")
+		{
+			chosen_fish.setTextureRect(Parameters::blue_crayfish_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Koi")
+		{
+			chosen_fish.setTextureRect(Parameters::koi_rect);
+
+			found_fish = true;
+		}
+		else if (_get_fish->get_chosen_fish() == "Vampire Crab")
+		{
+			chosen_fish.setTextureRect(Parameters::vampire_crab_rect);
+
+			found_fish = true;
+		}
+
+		chosen_fish.setPosition(50.f, 420.f);
+		_display_chosen_fish.push_back(chosen_fish);
+	}
+
+
+	_display_fish.setCharacterSize(22);
+	_display_fish.setPosition(180.f, 420.f);
+
+	_hook = std::make_unique<Hook>();
+	_hook->set_position({ Parameters::hook_offset_wall + Parameters::hook_size.x + Parameters::fish_radius * 2.f, Parameters::game_height / 2.f });
+
 }
 
 void MinigameScene::update(float dt)
 {
 	//add code to return if fish caugh and subtract value from debt, else return if failure
+	
+	if (_fish)
+	{
+		if (Parameters::progress_percentage < 100)
+		{
+			_fish->update(dt);
+		}
+		
+	}
+
+	if (_hook)
+	{
+		if (Parameters::progress_percentage < 100)
+		{
+			_hook->update(dt);
+		}
+		
+	}
+
+	const sf::Vector2f hook_position = _hook->get_position();
+	const sf::Vector2f fish_position = _fish->get_position();
+	const float fish_x = fish_position.x;
+	const float fish_y = fish_position.y;
+	if (//fish is overlapping hook
+		fish_x >= hook_position.x - Parameters::fish_radius &&
+		fish_x <= hook_position.x + Parameters::fish_radius &&
+		fish_y >= hook_position.y - Parameters::fish_radius &&
+		fish_y <= hook_position.y + Parameters::fish_radius)
+	{
+		//overlapping set to true, progress bar increases
+		Parameters::is_overlapping_fish_hook = true;
+		if (Parameters::progress_percentage <= 100) {
+			//rarity 0 fish is hooked, progress increases by 15% per second
+			Parameters::progress_percentage += 1 * (dt * 15);
+			//rarity 1 fish is hooked, progress increases by 10% per second
+			//Parameters::progress_percentage += 1 * (dt * 10);
+			//rarity 2 fish is hooked, progress increases by 8% per second
+			//Parameters::progress_percentage += 1 * (dt * 8);
+			//rarity 3 fish is hooked, progress increases by 6% per second
+			//Parameters::progress_percentage += 1 * (dt * 6);
+			//rarity 4 fish is hooked, progress increases by 4% per second
+			//Parameters::progress_percentage += 1 * (dt * 4);
+			//rarity 5 fish is hooked, progress increases by 2% per second
+			//Parameters::progress_percentage += 1 * (dt * 2);
+		}
+		
+	}
+	else
+	{
+		//not overlapping so set to false
+		Parameters::is_overlapping_fish_hook = false;
+		if (Parameters::progress_percentage < 100)
+		{
+			Parameters::progress_percentage -= 1 * (dt * 10);
+		}
+		
+	}
+
+	//round to a whole number displaying
+	std::stringstream sstr;
+	sstr << "Progress: " << std::fixed << std::setprecision(0) << Parameters::progress_percentage << "%";
+	
+	_catch_progress.setString(sstr.str());
+	_catch_progress.setPosition(10.f, 10.f);
+
+	if (Parameters::progress_percentage >= 100)
+	{
+		if (sf::Keyboard::isKeyPressed(sf::Keyboard::Space))
+		{
+			Parameters::debt_amount -= _get_fish->get_value();
+
+			Parameters::progress_percentage = 25;
+
+			GameSystem::set_active_scene(std::make_shared<LakeScene>());
+		}
+	}
+
+	if (Parameters::progress_percentage <= 0)
+	{
+		GameSystem::set_active_scene(std::make_shared<LakeScene>());
+
+		Parameters::progress_percentage = 25;
+	}
 }
 
 void MinigameScene::render(sf::RenderWindow& window)
@@ -189,6 +585,106 @@ void MinigameScene::render(sf::RenderWindow& window)
 		window.draw(tile);
 	}
 
+	if (_fish)
+	{
+		_fish->render(window);
+	}
+
+
+	if (_hook)
+	{
+		_hook->render(window);
+	}
+
 	window.draw(_catch_progress);
-	// add code to draw hook, fish, image of the caught fish and the stone texture as a backgroudn for the text
+
+	if (Parameters::progress_percentage >= 100)
+	{
+		for (const auto& catch_tile_bg : _catch_tiles_bg)
+		{
+			window.draw(catch_tile_bg);
+		}
+
+		for (const auto& catch_tile : _catch_tiles)
+		{
+			window.draw(catch_tile);
+		}
+
+		for (const auto& chosen_fish : _display_chosen_fish)
+		{
+			window.draw(chosen_fish);
+		}
+
+		//for (cosnt)
+		//window.draw(chosen_fish);
+
+		window.draw(_display_fish);
+
+		window.draw(_return);
+	}
+
+}
+
+void VictoryScene::load()
+{
+	_bg_tiles.clear();
+	sf::Texture& menu_sheet = GameSystem::get_menu_sheet();
+
+	//repeat the water tile sprite over the whole screen
+	for (int y = 0; y < Parameters::grid_rows; ++y)
+	{
+		for (int x = 0; x < Parameters::game_height; ++x)
+		{
+			sf::Sprite tile;
+			tile.setTexture(menu_sheet);
+			tile.setTextureRect(Parameters::menu_bg_rect);
+			tile.setPosition(static_cast<float>(x * Parameters::tile_size), static_cast<float>(y * Parameters::tile_size));
+			_bg_tiles.push_back(tile);
+		}
+	}
+
+	//check if font loaded
+	if (!_font.loadFromFile("resources/fonts/RobotoMono-Regular.ttf"))
+	{
+		std::cerr << "Unable to load font. \n";
+	}
+
+	_victory_text.setFont(_font);
+	_victory_text.setString("YOU PAYED OFF YOUR DEBT!!!");
+	_victory_text.setCharacterSize(50);
+	_victory_text.setPosition(30.f, 110.f);
+
+	_restart.setFont(_font);
+	_restart.setString("Press ENTER to restart");
+	_restart.setCharacterSize(20);
+	_restart.setPosition(280.f, 270.f);
+
+	_close.setFont(_font);
+	_close.setString("Press ESCAPE to exit");
+	_close.setCharacterSize(20);
+	_close.setPosition(280.f, 330.f);
+}
+
+void VictoryScene::update(float dt)
+{
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Enter))
+	{
+		Parameters::debt_amount = 25000;
+
+		GameSystem::set_active_scene(std::make_shared<MenuScene>());
+	}
+
+	
+}
+
+void VictoryScene::render(sf::RenderWindow& window)
+{
+	for (const auto& tile : _bg_tiles)
+	{
+		window.draw(tile);
+	}
+
+	window.draw(_victory_text);
+	window.draw(_restart);
+	window.draw(_close);
 }

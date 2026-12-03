@@ -81,7 +81,7 @@ void GameSystem::start(unsigned int width, unsigned int height, const std::strin
 		window.display();
 	}
 
-	//unload the scene then close the program
+	//unload the scene
 	if (_active_scene) 
 	{
 		_active_scene->unload();
