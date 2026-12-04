@@ -720,7 +720,7 @@ void VictoryScene::load()
 	_restart.setPosition(280.f, 270.f);
 
 	_close.setFont(_font);
-	_close.setString("Press ESCAPE to exit");
+	_close.setString("Press BACKSPACE to exit");
 	_close.setCharacterSize(20);
 	_close.setPosition(280.f, 330.f);
 }
@@ -734,7 +734,10 @@ void VictoryScene::update(float dt)
 		GameSystem::set_active_scene(std::make_shared<MenuScene>());
 	}
 
-	
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::BackSpace))
+	{
+		std::exit(1);
+	}
 }
 
 void VictoryScene::render(sf::RenderWindow& window)
