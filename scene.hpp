@@ -66,6 +66,7 @@ private:
 	std::unique_ptr<Fish> _fish;
 	std::unique_ptr<Hook> _hook;
 	std::unique_ptr<FishLogic> _get_fish;
+	std::unique_ptr<SteeringComponent> _ai;
 
 };
 
