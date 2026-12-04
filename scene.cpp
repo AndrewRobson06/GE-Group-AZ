@@ -5,6 +5,7 @@
 #include "fish_logic.hpp"
 #include "hook.hpp"
 #include <iostream>
+#include <cstdlib>
 #include <sstream>
 #include <iomanip>
 
@@ -35,6 +36,7 @@ void MenuScene::load()
 	}
 
 	_title.setFont(_font);
+	_title.setColor(sf::Color::Black);
 	_title.setString("FIH");
 	_title.setCharacterSize(80);
 	_title.setPosition(335, 100);
@@ -43,11 +45,32 @@ void MenuScene::load()
 	_start.setString("Press SPACE to start");
 	_start.setCharacterSize(22);
 	_start.setPosition(280.f, 270.f);
+	_start.setColor(sf::Color::Yellow);
 
 	_restart.setFont(_font);
+	_restart.setColor(sf::Color::Black);
 	_restart.setString("Press R to restart game");
 	_restart.setCharacterSize(25);
 	_restart.setPosition(30.f, 450.f);
+
+	_input_text.setFont(_font);
+	_input_text.setColor(sf::Color::Black);
+	_input_text.setString("Press 1 for Arrow Keys Press 2 for WASD");
+	_input_text.setCharacterSize(25);
+	_input_text.setPosition(30.f, 340.f);
+
+	_input_type.setFont(_font);
+	_input_type.setColor(sf::Color::Black);
+	_input_type.setString("Control Type : " + Parameters::input_type);
+	_input_type.setCharacterSize(25);
+	_input_type.setPosition(30.f, 380.f);
+
+	_exit.setFont(_font);
+	_exit.setColor(sf::Color::Black);
+	_exit.setString("Press BACKSPACE to quit");
+	_exit.setCharacterSize(18);
+	_exit.setPosition(10.f, 10.f);
+
 }
 
 //move to the lake scene
@@ -63,6 +86,24 @@ void MenuScene::update(float dt)
 	{
 		Parameters::debt_amount = 25000;
 	}
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num1) && Parameters::input_type == "WASD")
+	{
+		Parameters::input_type = "Arrow Keys";
+		_input_type.setString("Control Type: " + Parameters::input_type);
+	}
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Num2) && Parameters::input_type == "Arrow Keys")
+	{
+		Parameters::input_type = "WASD";
+		_input_type.setString("Control Type: " + Parameters::input_type);
+	}
+
+	if (sf::Keyboard::isKeyPressed(sf::Keyboard::BackSpace))
+	{
+		std::exit(1);
+	}
+	
 }
 
 //draw background then text so the text appears on top
@@ -76,6 +117,9 @@ void MenuScene::render(sf::RenderWindow& window)
 	window.draw(_title);
 	window.draw(_start);
 	window.draw(_restart);
+	window.draw(_input_text);
+	window.draw(_input_type);
+	window.draw(_exit);
 }
 
 
@@ -151,10 +195,10 @@ void LakeScene::update(float dt)
 		_player->update(dt);
 
 		std::stringstream sstr;
-		sstr << std::fixed << std::setprecision(1) << Parameters::bite_time;
+		sstr << "Bite in " << std::fixed << std::setprecision(1) << Parameters::bite_time;
 
 		_bite_time_text.setString(sstr.str());
-		_bite_time_text.setPosition({ Parameters::game_width / 2 - 20, Parameters::game_height / 2 - 80 });
+		_bite_time_text.setPosition({ Parameters::game_width / 2.5 + 20, Parameters::game_height / 2 - 80 });
 
 		if (_player->go_to_minigame == true)
 		{
@@ -258,6 +302,12 @@ void MinigameScene::load()
 	_catch_progress.setString("Catch Progress: "); //catch progress variable);
 	_catch_progress.setCharacterSize(22);
 	_catch_progress.setPosition(30.f, 30.f);
+
+	_controls.setFont(_font);
+	_controls.setColor(sf::Color::Black);
+	_controls.setString("Controls: " + Parameters::input_type);
+	_controls.setCharacterSize(22);
+	_controls.setPosition(220.f, 10.f);
 
 	_return.setFont(_font);
 	_return.setString("Press SPACE to return");
@@ -563,6 +613,7 @@ void MinigameScene::update(float dt)
 	sstr << "Progress: " << std::fixed << std::setprecision(0) << Parameters::progress_percentage << "%";
 	
 	_catch_progress.setString(sstr.str());
+	_catch_progress.setColor(sf::Color::Black);
 	_catch_progress.setPosition(10.f, 10.f);
 
 	if (Parameters::progress_percentage >= 100)
@@ -605,6 +656,8 @@ void MinigameScene::render(sf::RenderWindow& window)
 
 	window.draw(_catch_progress);
 
+	window.draw(_controls);
+
 	if (Parameters::progress_percentage >= 100)
 	{
 		for (const auto& catch_tile_bg : _catch_tiles_bg)
@@ -626,8 +679,8 @@ void MinigameScene::render(sf::RenderWindow& window)
 		//window.draw(chosen_fish);
 
 		window.draw(_display_fish);
-
 		window.draw(_return);
+		
 	}
 
 }

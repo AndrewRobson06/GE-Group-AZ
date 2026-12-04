@@ -22,6 +22,9 @@ private:
 	sf::Text _title;
 	sf::Text _start;
 	sf::Text _restart;
+	sf::Text _input_text;
+	sf::Text _input_type;
+	sf::Text _exit;
 };
 
 //a repeading lake backgound and the edges are fixed, only the middle part repeats. also contains the player entity
@@ -62,6 +65,7 @@ private:
 	sf::Text _display_fish;
 	sf::Text _value;
 	sf::Text _return;
+	sf::Text _controls;
 	//code for hook and fish go here
 	std::unique_ptr<Fish> _fish;
 	std::unique_ptr<Hook> _hook;

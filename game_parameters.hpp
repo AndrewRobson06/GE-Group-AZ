@@ -115,4 +115,6 @@ struct Parameters {
 	//Fish and hook overlap
 	static inline bool is_overlapping_fish_hook = false;
 
+	static inline std::string input_type = "Arrow Keys";
+
 };
