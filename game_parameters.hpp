@@ -106,16 +106,19 @@ struct Parameters {
 	static inline const sf::IntRect minigame_fish{ 64, 0, 64, 64 };
 	static inline const sf::IntRect minigame_hook{ 0, 0, 64, 64 };
 
+	//player debt
 	static inline int debt_amount = 25000;
 
 	//catch progress percentage
 	static inline float progress_percentage = 35;
 
+	//how long it takes to get a bite (go to the minigame)
 	static inline float bite_time = 5.0f;
 
 	//Fish and hook overlap
 	static inline bool is_overlapping_fish_hook = false;
 
+	//how the hook controls arrow keys or WASD
 	static inline std::string input_type = "Arrow Keys";
 
 };

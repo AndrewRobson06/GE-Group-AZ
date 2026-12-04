@@ -13,11 +13,9 @@ public:
 	int get_rarity() const { return _rarity; }
 	
 private:
-	//int fishID = 0; // Value used to get the fish from the array
 
 	int _fish_ID = 0;
 
-	//int fishRarity = 0; // Get a number between 1 and 100 to determine what rarity the fish is from
 	int _fish_rarity = 0;
 
 	//the value of the fish

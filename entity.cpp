@@ -1,7 +1,5 @@
 #include "entity.hpp"
 
-//Entity::Entity(std::unique_ptr<_sprite> s){ : _sprite(std::move(s)) {}
-
 void Entity::set_position(const sf::Vector2f& pos) 
 {
 	_position = pos;

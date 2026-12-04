@@ -23,13 +23,11 @@ void FishLogic::create_rand() {
 }
 
 //get a unique random number each time from 1 to 100
-int FishLogic::randomise() {
-
-	//fishRarity = 0;
+int FishLogic::randomise() 
+{
 	_fish_rarity = rand() % 101;
 
 	return _fish_rarity;
-
 }
 
 //determine which fish is to be caught
@@ -113,37 +111,3 @@ void FishLogic::GetFish() {
 		}
 	}
 }
-
-	//seed the random number on program start
-	/*
-
-
-	//testing
-	string input;
-	
-	while (true) {
-
-		cout << "enter r to roll, e to exit: ";
-		cin >> input;
-		cout << "\n";
-
-		if (input == "e") {
-			break;
-		}
-
-		if (input == "r") {
-			getFish();
-
-			//testing values
-			std::cout << "Fish ID: " << fishID << "\n";
-			std::cout << "Fish rarity: " << fishRarity << "\n";
-			std::cout << "chosen fish: " << chosenFish << "\n";
-			std::cout << "Value: " << value << "g" << "\n";
-			cout << "\n";
-
-			hit = false;
-
-		}
-	}
-	return 0;
-} */

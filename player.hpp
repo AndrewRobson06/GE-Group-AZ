@@ -17,6 +17,4 @@ private:
 	//this is used to help stop the player entering a cast imedialty from the chance they hare holding space coming from the main menu
 	bool _space_was_pressed = true;
 
-	//about 5 seconds
-	//float _bite_time = 5.0f; 
 };

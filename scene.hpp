@@ -66,7 +66,6 @@ private:
 	sf::Text _value;
 	sf::Text _return;
 	sf::Text _controls;
-	//code for hook and fish go here
 	std::unique_ptr<Fish> _fish;
 	std::unique_ptr<Hook> _hook;
 	std::unique_ptr<FishLogic> _get_fish;

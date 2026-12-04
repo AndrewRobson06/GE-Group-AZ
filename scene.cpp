@@ -299,9 +299,9 @@ void MinigameScene::load()
 	}
 
 	_catch_progress.setFont(_font);
-	_catch_progress.setString("Catch Progress: "); //catch progress variable);
 	_catch_progress.setCharacterSize(22);
-	_catch_progress.setPosition(30.f, 30.f);
+	_catch_progress.setPosition(10.f, 10.f);
+	_catch_progress.setColor(sf::Color::Black);
 
 	_controls.setFont(_font);
 	_controls.setColor(sf::Color::Black);
@@ -547,7 +547,6 @@ void MinigameScene::load()
 
 void MinigameScene::update(float dt)
 {
-	//add code to return if fish caugh and subtract value from debt, else return if failure
 	
 	if (_fish)
 	{
@@ -582,18 +581,8 @@ void MinigameScene::update(float dt)
 		//overlapping set to true, progress bar increases
 		Parameters::is_overlapping_fish_hook = true;
 		if (Parameters::progress_percentage <= 100) {
-			//rarity 0 fish is hooked, progress increases by 15% per second
+			//fish is hooked, progress increases by 15% per second
 			Parameters::progress_percentage += 1 * (dt * 15);
-			//rarity 1 fish is hooked, progress increases by 10% per second
-			//Parameters::progress_percentage += 1 * (dt * 10);
-			//rarity 2 fish is hooked, progress increases by 8% per second
-			//Parameters::progress_percentage += 1 * (dt * 8);
-			//rarity 3 fish is hooked, progress increases by 6% per second
-			//Parameters::progress_percentage += 1 * (dt * 6);
-			//rarity 4 fish is hooked, progress increases by 4% per second
-			//Parameters::progress_percentage += 1 * (dt * 4);
-			//rarity 5 fish is hooked, progress increases by 2% per second
-			//Parameters::progress_percentage += 1 * (dt * 2);
 		}
 		
 	}
@@ -613,8 +602,6 @@ void MinigameScene::update(float dt)
 	sstr << "Progress: " << std::fixed << std::setprecision(0) << Parameters::progress_percentage << "%";
 	
 	_catch_progress.setString(sstr.str());
-	_catch_progress.setColor(sf::Color::Black);
-	_catch_progress.setPosition(10.f, 10.f);
 
 	if (Parameters::progress_percentage >= 100)
 	{
@@ -674,9 +661,6 @@ void MinigameScene::render(sf::RenderWindow& window)
 		{
 			window.draw(chosen_fish);
 		}
-
-		//for (cosnt)
-		//window.draw(chosen_fish);
 
 		window.draw(_display_fish);
 		window.draw(_return);

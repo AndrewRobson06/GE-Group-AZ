@@ -28,6 +28,6 @@ public:
 	virtual ~Component();
 protected:
 	Entity* const _parent;
-	bool _for_deletion; // should be removed
+	bool _for_deletion;
 	explicit Component(Entity* const p);
 };

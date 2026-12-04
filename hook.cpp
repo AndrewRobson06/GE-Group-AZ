@@ -6,19 +6,6 @@
 #include "entity.hpp"
 #include <iostream>
 
-/*const sf::Keyboard::Key controls[8] = {
-    sf::Keyboard::W,   // Player Up
-    sf::Keyboard::S,   // Player Down
-    sf::Keyboard::A,   // Player Left
-    sf::Keyboard::D,   // Player Right
-    sf::Keyboard::Up,  // Player Up
-    sf::Keyboard::Down, // Player Down
-    sf::Keyboard::Left,  // Player Left
-    sf::Keyboard::Right  // Player Right
-};*/
-
-
-
 Hook::Hook()
 {
 	_sprite.setTexture(GameSystem::get_fish_sheet());
