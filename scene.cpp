@@ -503,9 +503,8 @@ void MinigameScene::update(float dt)
 	{
 		if (Parameters::progress_percentage < 100)
 		{
-			_fish->update(dt);
-
 			_ai->update(dt);
+			_fish->update(dt);
 			
 		}
 		

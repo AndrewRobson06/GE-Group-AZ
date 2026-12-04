@@ -56,7 +56,14 @@ SteeringOutput SteeringBehaviours::flee(const sf::Vector2f& target, const sf::Ve
 
     SteeringOutput steering{};
     steering.direction = self - target;
-    steering.direction = steering.direction / length(steering.direction);
+    //avoiding overlap of 0 on 0 which causes fish to jitter slightly
+    if (length(steering.direction) > 0.0001f) {
+        steering.direction = steering.direction / length(steering.direction);
+    }
+    else {
+        steering.direction = sf::Vector2f(1.0f, 0.0f);
+    }
+    
     steering.rotation = 0.0f;
     return steering;
 }
@@ -67,15 +74,15 @@ void SteeringComponent::update(const float& dt) {
         return std::sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
         };
 
-    // If target (player) is less than 50 pixels away flee
-    if (distance(_parent->get_position(), _hook->get_position()) < 50.0f) {
+    // If target (fish) is less than 60 pixels away flee
+    if (distance(_parent->get_position(), _hook->get_position()) < 60.0f) {
         SteeringOutput output = SteeringBehaviours::flee(_hook->get_position(), _parent->get_position());
         move(output.direction * _max_speed * dt);
     }
 }
 
-SteeringComponent::SteeringComponent(Entity* p, Entity* hook, float max_speed)
-    : _hook(hook), _max_speed(max_speed), Component(p) {}
+SteeringComponent::SteeringComponent(Entity* fish, Entity* hook, float max_speed)
+    : _hook(hook), _max_speed(max_speed), Component(fish) {}
     
     bool SteeringComponent::valid_move(const sf::Vector2f& pos) const {
         if (pos.x < 0.0f || pos.x > Parameters::game_width ||
@@ -85,8 +92,8 @@ SteeringComponent::SteeringComponent(Entity* p, Entity* hook, float max_speed)
         return true;
     }
 
-    void SteeringComponent::move(const sf::Vector2f& p) {
-        sf::Vector2f new_pos = _parent->get_position() + p;
+    void SteeringComponent::move(const sf::Vector2f& fish) {
+        sf::Vector2f new_pos = _parent->get_position() + fish;
         if (valid_move(new_pos)) {
             _parent->set_position(new_pos);
         }
