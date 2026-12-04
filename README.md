@@ -1,2 +1,2 @@
-# lab_2
-lab_2 pong
+# GROUP AZ FIH GAME
+Games Engineering 2026-7 Group Project
